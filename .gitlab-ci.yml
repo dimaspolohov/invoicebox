@@ -15,7 +15,7 @@ job_deploy:
   stage: deploy
   script:
     - echo "Start deploy on staging"
-    - ssh $SSH_USER_STAGING@$STAGING_HOST "cd invoicebox-app.opserver.ru/invoicebox-mini-app && git add -A . && git stash && git pull origin dev && php8.1 artisan migrate && php8.1 artisan storage:link && php8.1 artisan optimize:clear"
+    - ssh $SSH_USER_STAGING@$STAGING_HOST "cd invoicebox-app.opserver.ru/invoicebox-mini-app && git add -A . && git stash && git pull origin dev && php8.1 artisan storage:link && php8.1 artisan optimize:clear"
     - echo "End deploy on staging"
   environment:
     name: staging
