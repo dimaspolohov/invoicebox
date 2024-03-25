@@ -18,7 +18,7 @@ class OrganizationService extends ApiService
 
     public function get(string $code): ?Organization
     {
-        $response = Http::withHeader('Authorization', 'Bearer '. $this->getToken())
+        $response = Http::withHeaders($this->getHeaders())
                     ->get($this->baseUrl . '/' . $code);
         
         if($response->status() >= 400)
@@ -39,7 +39,7 @@ class OrganizationService extends ApiService
 
     public function getAll(): ?array
     {
-        $response = Http::withHeader('Authorization', 'Bearer '. $this->getToken())
+        $response = Http::withHeaders($this->getHeaders())
                     ->get($this->baseUrl . $this->prepareQueryString(['pattern' => '', 'skip' => 0, 'take' => $this->take]));
 
         if(!$response->json('data'))

@@ -23,4 +23,9 @@ class ApiService
     {
         return $this->baseUrl;
     }
+
+    protected function getHeaders(): array
+    {
+        return ['Authorization' => 'Bearer '. $this->getToken()];
+    }
 }
