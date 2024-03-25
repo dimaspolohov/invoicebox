@@ -42,7 +42,7 @@ class OrganizationService extends ApiService
         $response = Http::withHeaders($this->getHeaders())
                     ->get($this->baseUrl . $this->prepareQueryString(['pattern' => '', 'skip' => 0, 'take' => $this->take]));
 
-        if(!$response->json('data'))
+        if($response->status() >= 400 || !$response->json('data'))
         {
             return null;
         }
