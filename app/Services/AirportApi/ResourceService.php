@@ -37,35 +37,7 @@ class ResourceService extends ApiService
             return null;
         }
 
-        $resource =  new Resource(
-            id: $response['id'],
-            code: $response['code'],
-            name: $response['name'],
-            type: $response['type'],
-            kind: $response['kind'],
-            mode: $response['mode'],
-            flightDirection: $response['flightDirection'],
-        );
-
-        if($airport = $response['airport'] ?? null)
-        {
-            $resource->setAirport(new Airport(
-                id: $airport['id'],
-                code: $airport['code'] ?? null,
-                name: $airport['name'] ?? null,
-                zone: $airport['zone'] ?? null,
-            ));
-        }
-
-        if($organization = $response['organization'] ?? null)
-        {
-            $resource->setOrganization(new Organization(
-                id: $organization['id'],
-                code: $organization['code'] ?? null,
-                name: $organization['name'] ?? null,
-                type: $organization['type'] ?? null,
-            ));
-        }
+        $resource =  $this->buildResource($response->json());
 
         return $resource;
     }
