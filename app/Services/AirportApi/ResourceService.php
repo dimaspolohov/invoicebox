@@ -8,19 +8,23 @@ use App\Services\AirportApi\Entities\Resource;
 use Illuminate\Support\Facades\Http;
 use App\Services\AirportApi\Traits\HasPagination;
 use App\Services\AirportApi\Traits\HasFilter;
+use App\Services\AirportApi\AdditionalServiceService;
 
 class ResourceService extends ApiService
 {
     use HasPagination, HasFilter;
 
     protected MediaService $mediaService;
+    protected AdditionalServiceService $additionalServicesService;
 
     protected bool $loadMedia = false;
+    protected bool $loadAdditionalServices = false;
 
     public function __construct(string $apiBaseUrl)
     {
         $this->baseUrl = $apiBaseUrl . 'resources';
         $this->mediaService = new MediaService($apiBaseUrl);
+        $this->additionalServicesService = new AdditionalServiceService($apiBaseUrl);
     }
 
     public function get(string $code): ?Resource
@@ -116,6 +120,15 @@ class ResourceService extends ApiService
             }
         }
 
+        if($this->loadAdditionalServices)
+        {
+            $services = $this->additionalServicesService->getAll($resource->code);
+            if($services)
+            {
+                $resource->addAdditionalServices($services);
+            }
+        }
+
         if($airport = $args['airport'] ?? null)
         {
             $resource->setAirport(new Airport(
@@ -142,6 +155,12 @@ class ResourceService extends ApiService
     public function withMedia($load = true): self
     {
         $this->loadMedia = $load;
+        return $this;
+    }
+
+    public function withAdditionalServices($load = true): self
+    {
+        $this->loadAdditionalServices = $load;
         return $this;
     }
 }

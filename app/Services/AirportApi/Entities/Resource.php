@@ -5,6 +5,7 @@ namespace App\Services\AirportApi\Entities;
 class Resource
 {
     protected array $media = [];
+    protected array $additionalServices = [];
 
     public function __construct(
         public string $id,
@@ -50,5 +51,21 @@ class Resource
     public function getMedia(): array
     {
         return $this->media;
+    }
+
+    public function addAdditionalServices(AdditionalService|array $service): void
+    {
+        if(is_array($service))
+        {
+            array_merge($this->additionalServices, $service);
+            return;
+        }
+
+        $this->additionalServices[] = $service;
+    }
+
+    public function getAdditionalServices(): array
+    {
+        return $this->additionalServices;
     }
 }
