@@ -14,9 +14,12 @@ class MediaService extends ApiService
 {
     use HasPagination, HasFilter;
 
+    protected string $fileBaseUrl;
+
     public function __construct(string $apiBaseUrl)
     {
         $this->baseUrl = $apiBaseUrl . 'resources';
+        $this->fileBaseUrl = $apiBaseUrl . 'files';
     }
 
     public function getAll(string $code): ?array
@@ -40,6 +43,7 @@ class MediaService extends ApiService
                 fileId: $m['fieldId'],
                 index: $m['index'],
                 description: $m['discription'],
+                path: $this->fileBaseUrl . '/' . $m['fieldId'],
             );
         }
 

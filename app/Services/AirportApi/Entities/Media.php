@@ -11,6 +11,7 @@ class Media
         public string $fileId,
         public int $index,
         public string $description,
+        public string $path,
     )
     {
     }
