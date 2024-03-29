@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Services\AirportApi\Entities;
+
+class Airport
+{
+    public function __construct(
+        public string $id,
+        public ?string $code = null,
+        public ?string $name = null,
+        public ?string $zone = null,
+    )
+    {
+    }
+}
