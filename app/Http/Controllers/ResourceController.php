@@ -28,6 +28,11 @@ class ResourceController extends Controller
             $this->resourceService->take($request->take);
         }
 
+        if(isset($request->pattern))
+        {
+            $this->resourceService->addParam('pattern', $request->pattern);
+        }
+
         $resources = $this->resourceService->getAll();
 
         if(!$resources)
