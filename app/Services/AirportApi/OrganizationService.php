@@ -5,16 +5,17 @@ namespace App\Services\AirportApi;
 use App\Services\AirportApi\Entities\City;
 use App\Services\AirportApi\Entities\Organization;
 use Illuminate\Support\Facades\Http;
+use App\Services\AirportApi\Traits\HasPagination;
+use App\Services\AirportApi\Traits\HasFilter;
 
 class OrganizationService extends ApiService
 {
+    use HasPagination, HasFilter;
 
     public function __construct(string $apiBaseUrl)
     {
         $this->baseUrl = $apiBaseUrl . 'organizations';
     }
-
-    protected int $take = 10;
 
     public function get(string $code): ?Organization
     {
@@ -40,7 +41,7 @@ class OrganizationService extends ApiService
     public function getAll(): ?array
     {
         $response = Http::withHeaders($this->getHeaders())
-                    ->get($this->baseUrl . $this->prepareQueryString(['pattern' => '', 'skip' => 0, 'take' => $this->take]));
+                    ->get($this->baseUrl . $this->prepareQueryString($this->getQueryParameters()));
 
         if($response->status() >= 400 || !$response->json('data'))
         {
@@ -63,5 +64,13 @@ class OrganizationService extends ApiService
         }
 
         return $organizations;
+    }
+
+    protected function getQueryParameters(): array
+    {
+        return array_merge(
+            $this->getPaginationOptions(),
+            $this->getFilterOptions(),
+        );
     }
 }

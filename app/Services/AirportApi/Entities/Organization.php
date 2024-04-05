@@ -6,10 +6,10 @@ class Organization
 {
     public function __construct(
         public string $id,
-        public string $code,
-        public string $name,
-        public string $type,
-        public City $city,
+        public ?string $code = null,
+        public ?string $name = null,
+        public ?string $type = null,
+        public ?City $city = null,
     )
     {
     }
