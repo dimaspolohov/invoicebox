@@ -20,7 +20,7 @@ class ResourceTest extends TestCase
     {
         $service = new ResourceService(config('app.airports_api.base_url'));
 
-        $resource = $service->withMedia()->get('02Q3');
+        $resource = $service->withMedia()->withAdditionalServices()->get('02Q3');
 
         $this->assertNotNull($resource);
         $this->assertNotNull($resource->getMedia());
