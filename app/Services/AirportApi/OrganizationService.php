@@ -12,9 +12,9 @@ class OrganizationService extends ApiService
 {
     use HasPagination, HasFilter;
 
-    public function __construct(string $apiBaseUrl)
+    public function __construct()
     {
-        $this->baseUrl = $apiBaseUrl . 'organizations';
+        $this->baseUrl = config('app.airports_api.base_url') . 'organizations';
     }
 
     public function get(string $code): ?Organization

@@ -16,16 +16,16 @@ class MediaService extends ApiService
 
     protected string $fileBaseUrl;
 
-    public function __construct(string $apiBaseUrl)
+    public function __construct()
     {
-        $this->baseUrl = $apiBaseUrl . 'resources';
-        $this->fileBaseUrl = $apiBaseUrl . 'files';
+        $this->baseUrl = config('app.airports_api.base_url') . 'resources';
+        $this->fileBaseUrl = config('app.airports_api.base_url') . 'files';
     }
 
     public function getAll(string $code): ?array
     {
         $response = Http::withHeaders($this->getHeaders())
-                    ->get($this->baseUrl . $code . '/medias' . $this->prepareQueryString($this->getQueryParameters()));
+                    ->get($this->baseUrl .'/'. $code . '/medias' . $this->prepareQueryString($this->getQueryParameters()));
 
         if($response->status() >= 400 || !$response->json('data'))
         {
@@ -39,11 +39,10 @@ class MediaService extends ApiService
             $medias[] = new Media(
                 id: $m['id'],
                 name: $m['name'],
-                code: $m['code'],
-                fileId: $m['fieldId'],
+                fileId: $m['fileId'],
                 index: $m['index'],
-                description: $m['discription'],
-                path: $this->fileBaseUrl . '/' . $m['fieldId'],
+                path: $this->fileBaseUrl.'/'.$m['fileId'],
+                description: $m['description'],
             );
         }
 

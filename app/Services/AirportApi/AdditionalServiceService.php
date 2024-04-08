@@ -11,9 +11,9 @@ class AdditionalServiceService extends ApiService
 {
     use HasPagination, HasFilter;
 
-    public function __construct(string $apiBaseUrl)
+    public function __construct()
     {
-        $this->baseUrl = $apiBaseUrl . 'resources';
+        $this->baseUrl = config('app.airports_api.base_url') . 'resources';
     }
 
     public function getAll(string $code): ?array

@@ -199,8 +199,6 @@ return [
         'api_version' => env('INVOICEBOX_API_VERSION'),
         'shop_id' => env('INVOICEBOX_SHOP_ID'),
         'shop_code' => env('INVOICEBOX_SHOP_CODE'),
-        'key' => env('INVOICEBOX_KEY'),
-        'user' => env('INVOICEBOX_USER'),
         'password' => env('INVOICEBOX_PASSWORD'),
     ],
 ];

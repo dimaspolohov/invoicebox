@@ -16,3 +16,4 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/', [WidgetController::class, 'show']);
+Route::post('/', [WidgetController::class, 'search'])->name('search');

@@ -8,6 +8,7 @@ class City
         public string $id,
         public ?string $code = '',
         public ?string $name = '',
+        public ?string $zone = '',
         public ?string $country_id = '',
     )
     {

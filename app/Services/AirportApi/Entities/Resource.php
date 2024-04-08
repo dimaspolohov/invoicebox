@@ -41,7 +41,7 @@ class Resource
     {
         if(is_array($media))
         {
-            array_merge($this->media, $media);
+            $this->media = array_merge($this->media, $media);
             return;
         }
 
@@ -57,7 +57,7 @@ class Resource
     {
         if(is_array($service))
         {
-            array_merge($this->additionalServices, $service);
+            $this->additionalServices = array_merge($this->additionalServices, $service);
             return;
         }
 

@@ -9,6 +9,7 @@ class Airport
         public ?string $code = null,
         public ?string $name = null,
         public ?string $zone = null,
+        public ?City $city = null,
     )
     {
     }

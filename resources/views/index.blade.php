@@ -2,22 +2,15 @@
 @section('content')
 <div class="lounge-list">
 	<p class="lounge-list__title text-muted">Закуски и напитки, удобные кресла и Wi-Fi — чтобы отдохнуть или поработать!</p>
-
-	<ul class="lounge-list__items">
-		@foreach($halls as $hall):
-			<li class="lounge-list__item lounge">
-				<div class="lounge__block">
-					<p>Санкт-Петербург, 12 февраля</p>
-					<p class="text-muted lounge__place">Pulkovo</p>
-				</div>
-				<div class="lounge__action">
-					<div class="lounge__logo">
-						<img src="images/lounge-logo.svg" alt="Lounge logo">
-					</div>
-					<button class="btn btn--yellow lounge__button">Выбрать</button>
-				</div>
-			</li>
-		@endforeach
+	<div class="lounge-search" id="lounge-search">
+		<form role="form" method="post" id="lounge-search-form">
+			<label for="search-field">Find you airport</label>
+			<input type="text" name="airport" id="search-field">
+			<button type="submit">Search</button>
+		</form>
+	</div>
+	<ul class="lounge-list__items" id="lounge-list">
+		@include('room.items')
 	</ul>
 </div>
 @endsection

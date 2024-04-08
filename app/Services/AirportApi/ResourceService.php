@@ -15,23 +15,27 @@ class ResourceService extends ApiService
     use HasPagination, HasFilter;
 
     protected MediaService $mediaService;
+    protected OrganizationService $organizationService;
+    protected AirportService $airportService;
     protected AdditionalServiceService $additionalServicesService;
 
     protected bool $loadMedia = false;
     protected bool $loadAdditionalServices = false;
 
-    public function __construct(string $apiBaseUrl)
+    public function __construct()
     {
-        $this->baseUrl = $apiBaseUrl . 'resources';
-        $this->mediaService = new MediaService($apiBaseUrl);
-        $this->additionalServicesService = new AdditionalServiceService($apiBaseUrl);
+        $this->baseUrl = config('app.airports_api.base_url') . 'resources';
+        $this->mediaService = new MediaService();
+        $this->organizationService = new OrganizationService();
+        $this->airportService = new AirportService();
+        $this->additionalServicesService = new AdditionalServiceService();
     }
 
     public function get(string $code): ?Resource
     {
         $response = Http::withHeaders($this->getHeaders())
                     ->get($this->baseUrl . '/' . $code);
-        
+
         if($response->status() >= 400)
         {
             return null;
@@ -81,6 +85,10 @@ class ResourceService extends ApiService
             kind: $args['kind'],
             mode: $args['mode'],
             flightDirection: $args['flightDirection'],
+            terminal: $args['terminal'],
+            location: $args['location'],
+            schedule: $args['schedule'],
+            features: $args['features'],
         );
 
         if($this->loadMedia)
@@ -103,22 +111,14 @@ class ResourceService extends ApiService
 
         if($airport = $args['airport'] ?? null)
         {
-            $resource->setAirport(new Airport(
-                id: $airport['id'],
-                code: $airport['code'] ?? null,
-                name: $airport['name'] ?? null,
-                zone: $airport['zone'] ?? null,
-            ));
+            $airport = $this->airportService->get($airport['id']);
+            $resource->setAirport($airport);
         }
 
         if($organization = $args['organization'] ?? null)
         {
-            $resource->setOrganization(new Organization(
-                id: $organization['id'],
-                code: $organization['code'] ?? null,
-                name: $organization['name'] ?? null,
-                type: $organization['type'] ?? null,
-            ));
+            $organization = $this->organizationService->get($organization['id']);
+            $resource->setOrganization($organization);
         }
 
         return $resource;
