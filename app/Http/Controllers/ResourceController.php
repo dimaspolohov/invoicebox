@@ -16,7 +16,7 @@ class ResourceController extends Controller
     {
     }
 
-    public function index(IndexResourcesRequest $request): Response|JsonResponse
+    public function index(IndexResourcesRequest $request): array
     {
         if(isset($request->skip))
         {
@@ -33,17 +33,19 @@ class ResourceController extends Controller
             $this->resourceService->addParam('pattern', $request->pattern);
         }
 
-        $resources = $this->resourceService->getAll();
+        $resources = $this->resourceService->withMedia()->getAll();
 
         if(!$resources)
         {
-            return response(null, 404);
+            return [];
         }
 
-        return $this->collection(
+        return  $resources;
+
+        /*return $this->collection(
             collect($resources),
             ResourceTransformer::class
-        );
+        );*/
     }
 
     public function show(string $code): Response|JsonResponse

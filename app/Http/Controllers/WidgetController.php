@@ -2,30 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\AirportApi\OrganizationService;
-use App\Services\AirportApi\ResourceService;
-use Illuminate\Http\Request;
+use App\Http\Requests\IndexResourcesRequest;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 
 class WidgetController extends Controller
 {
     public function __construct(
-        protected readonly OrganizationService $organizationService,
-        protected readonly ResourceService $resourceService,
+        protected readonly ResourceController $resourceController,
     )
     {
     }
 
-    public function show()
+    public function index(): Factory|View
     {
-        $resources = $this->resourceService->withMedia()->getAll();
-        //$resource = $this->resourceService->withMedia()->get('3M9X');
-
-        return view('index', compact('resources'));
+        return view('index');
     }
 
-    public function search(Request $request)
+    public function show(IndexResourcesRequest $request): Factory|View
     {
-        $resources = $this->resourceService->withMedia()->getAll();
+        $resources = $this->resourceController->index($request);
 
         return view('room.items', compact('resources'));
     }
