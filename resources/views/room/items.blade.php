@@ -9,7 +9,7 @@
             {{--<div class="lounge__logo">
                 <img src="images/lounge-logo.svg" alt="Lounge logo">
             </div>--}}
-            <button class="btn btn--yellow lounge__button">Выбрать</button>
+            <button class="btn btn--yellow lounge__button" onclick="getInfo('{{$hall->code}}')" >Выбрать</button>
         </div>
     </li>
 @empty

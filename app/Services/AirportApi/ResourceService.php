@@ -18,9 +18,11 @@ class ResourceService extends ApiService
     protected OrganizationService $organizationService;
     protected AirportService $airportService;
     protected AdditionalServiceService $additionalServicesService;
+    protected RatesService $ratesService;
 
     protected bool $loadMedia = false;
     protected bool $loadAdditionalServices = false;
+    protected bool $loadRates = false;
 
     public function __construct()
     {
@@ -29,6 +31,7 @@ class ResourceService extends ApiService
         $this->organizationService = new OrganizationService();
         $this->airportService = new AirportService();
         $this->additionalServicesService = new AdditionalServiceService();
+        $this->ratesService = new RatesService();
     }
 
     public function get(string $code): ?Resource
@@ -109,6 +112,15 @@ class ResourceService extends ApiService
             }
         }
 
+        if($this->loadRates)
+        {
+            $rates = $this->ratesService->getAll($resource->code);
+            if($rates)
+            {
+                $resource->addRates($rates);
+            }
+        }
+
         if($airport = $args['airport'] ?? null)
         {
             $airport = $this->airportService->get($airport['id']);
@@ -133,6 +145,12 @@ class ResourceService extends ApiService
     public function withAdditionalServices($load = true): self
     {
         $this->loadAdditionalServices = $load;
+        return $this;
+    }
+
+    public function withRates($load = true): self
+    {
+        $this->loadRates = $load;
         return $this;
     }
 }

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Transformers\ResourceTransformer;
 use App\Services\AirportApi\ResourceService;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 use App\Http\Requests\IndexResourcesRequest;
@@ -16,7 +18,7 @@ class ResourceController extends Controller
     {
     }
 
-    public function index(IndexResourcesRequest $request): array
+    public function index(IndexResourcesRequest $request): Factory|View
     {
         if(isset($request->skip))
         {
@@ -33,14 +35,9 @@ class ResourceController extends Controller
             $this->resourceService->addParam('pattern', $request->pattern);
         }
 
-        $resources = $this->resourceService->withMedia()->getAll();
+        $resources = $this->resourceService->getAll();
 
-        if(!$resources)
-        {
-            return [];
-        }
-
-        return  $resources;
+        return view('room.items', compact('resources'));
 
         /*return $this->collection(
             collect($resources),
@@ -48,18 +45,17 @@ class ResourceController extends Controller
         );*/
     }
 
-    public function show(string $code): Response|JsonResponse
+    public function show(string $code): Factory|View
     {
-        $resource = $this->resourceService->get($code);
+        $resource = $this->resourceService->withMedia()->withRates()->withAdditionalServices()->get($code);
 
-        if(!$resource)
-        {
-            return response(null, 404);
-        }
+        $features = config('features');
 
-        return $this->item(
+        return view('room.index', compact('resource', 'features'));
+
+        /*return $this->item(
             $resource,
             ResourceTransformer::class
-        );
+        );*/
     }
 }

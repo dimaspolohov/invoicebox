@@ -12,9 +12,13 @@ class OrganizationService extends ApiService
 {
     use HasPagination, HasFilter;
 
+    protected CityService $cityService;
+
     public function __construct()
     {
         $this->baseUrl = config('app.airports_api.base_url') . 'organizations';
+
+        $this->cityService = new CityService();
     }
 
     public function get(string $code): ?Organization
@@ -32,9 +36,7 @@ class OrganizationService extends ApiService
             code: $response['code'],
             name: $response['name'],
             type: $response['type'],
-            city: new City(
-                id: $response['city']['id'],
-            )
+            city: $this->cityService->get($response['city']['id'])
         );
     }
 
@@ -57,9 +59,7 @@ class OrganizationService extends ApiService
                 code: $o['code'],
                 name: $o['name'],
                 type: $o['type'],
-                city: new City(
-                    id: $o['city']['id'],
-                )
+                city: $this->cityService->get($response['city']['id'])
             );
         }
 

@@ -6,6 +6,7 @@ class Resource
 {
     protected array $media = [];
     protected array $additionalServices = [];
+    protected array $rates = [];
 
     public function __construct(
         public string $id,
@@ -67,5 +68,21 @@ class Resource
     public function getAdditionalServices(): array
     {
         return $this->additionalServices;
+    }
+
+    public function addRates(Rate|array $rate): void
+    {
+        if(is_array($rate))
+        {
+            $this->rates = array_merge($this->rates, $rate);
+            return;
+        }
+
+        $this->rates[] = $rate;
+    }
+
+    public function getRates(): array
+    {
+        return $this->rates;
     }
 }

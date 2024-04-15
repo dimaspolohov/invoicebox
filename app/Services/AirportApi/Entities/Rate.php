@@ -10,15 +10,15 @@ class Rate
         public string $name,
         public string $type,
         public string $kind,
-        public string $mode,
         public string $flightDirection,
         public string $bookableFrom,
         public string $bookableTill,
         public string $validFrom,
-        public string $validTll,
+        public string $validTill,
         public string $validFromTime,
         public string $validTillTime,
-        public string $validDays,
+        public array $validDays,
+        public array $costs,
     )
     {
     }

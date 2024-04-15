@@ -60,9 +60,7 @@ class AirportService extends ApiService
                 code: $o['code'],
                 name: $o['name'],
                 zone: $o['zone'],
-                city: new City(
-                    id: $o['city']['id'],
-                )
+                city: $this->cityService->get($response['city']['id'])
             );
         }
 

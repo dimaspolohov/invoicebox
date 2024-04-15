@@ -11,6 +11,7 @@
         "vite": "^5.0.0"
     },
     "dependencies": {
-        "@invoicebox/minapp-sdk": "^4.0.0-alpha.13"
+        "@invoicebox/minapp-sdk": "^4.0.0-alpha.17",
+        "owl.carousel": "^2.3.4"
     }
 }

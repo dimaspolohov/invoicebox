@@ -18,11 +18,4 @@ class WidgetController extends Controller
     {
         return view('index');
     }
-
-    public function show(IndexResourcesRequest $request): Factory|View
-    {
-        $resources = $this->resourceController->index($request);
-
-        return view('room.items', compact('resources'));
-    }
 }

@@ -22,8 +22,8 @@ class ResourceTransformer extends Transformer
             'phone' => $item->phone,
             'description' => $item->description,
             'features' => $item->features,
-            'airport' => $item->airport ? $this->includeItem($item->airport, 'airport', AirportTransformer::class) : null,
-            'organization' => $item->organization ? $this->includeItem($item->organization, 'organization', OrganizationTransformer::class) : null,
+            //'airport' => $item->airport ? $this->includeItem($item->airport, 'airport', AirportTransformer::class) : null,
+            //'organization' => $item->organization ? $this->includeItem($item->organization, 'organization', OrganizationTransformer::class) : null,
         ];
     }
 }

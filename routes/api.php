@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OrganizationController;
+use App\Http\Controllers\ResourceController;
+use App\Http\Controllers\WidgetController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,3 +23,14 @@ Route::prefix('organization')
         Route::get('', 'index');
         Route::get('{code}', 'show');
     });
+
+Route::controller(ResourceController::class)->prefix('resource')->group(function()
+{
+    Route::get('', 'index')->name('search');
+    Route::get('{code}', 'show')->name('view');
+});
+
+Route::controller(WidgetController::class)->group(function()
+{
+    Route::get('/', 'index');
+});

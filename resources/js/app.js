@@ -2,8 +2,18 @@ import './bootstrap';
 
 import { invoiceboxMinapp } from '@invoicebox/minapp-sdk';
 import axios from 'axios';
+import owlCarousel from 'owl.carousel';
 
-console.log(invoiceboxMinapp)
+window.getInfo = getInfo;
+window.backToList = backToList;
+
+invoiceboxMinapp.connect();
+
+let list = document.getElementById('lounge-list');
+let formBox = document.getElementById('lounge-search');
+list.style.display = 'none';
+formBox.style.display = 'none';
+
 if(import.meta.env.VITE_DEBUG === 'true'){
     var initial_data = {
         minappType: 'suborder', //suborder or order
@@ -13,25 +23,22 @@ if(import.meta.env.VITE_DEBUG === 'true'){
         userName: 'Иван Иванов',
         userPhone: '+71231234567'
     }
-    process_connection(initial_data, 'EUN')
+    process_connection(initial_data, '3M9X')
 }
 invoiceboxMinapp.getInitialData().then((initial_data) => {
     console.log(initial_data);
     let airportData = invoiceboxMinapp.getMetaDataValue(["arrivalAirport", "departureAirport"]);
+    console.log(airportData);
     let searchString = airportData.arrivalAirport.iataCode //airportData.departureAirport.iataCode
     process_connection(initial_data, searchString);
 });
 
 
-
 function process_connection(initial_data, searchString = ''){
     if(initial_data.minappType === 'suborder'){
-        document.getElementById('lounge-list').style.display = 'none';
-        document.getElementById('lounge-search').style.display = 'none';
         search(searchString);
     }else if(initial_data.minappType === 'order'){
-        document.getElementById('lounge-list').style.display = 'none';
-        document.getElementById('lounge-search').style.display = 'block';
+        formBox.style.display = 'block';
         let form = document.getElementById('lounge-search-form');
         form.addEventListener("submit", function(e){
             e.preventDefault();
@@ -41,18 +48,57 @@ function process_connection(initial_data, searchString = ''){
     }
 }
 
-function search(airport){
+function search(searchString){
     showSpinner();
-    axios.post(`/`, {
-        pattern: airport,
-        take: 20,
-        skip: 0,
+    axios.get(`/api/resource`, {
+        params: {
+            pattern: searchString,
+            take: 20,
+            skip: 0,
+        }
     }).then(response => {
         //Save the response in the messages array to display on the chat view
-        document.getElementById('lounge-list').innerHTML = response.data;
-        document.getElementById('lounge-list').style.display = 'block';
-        hideSpinner()
+        list.innerHTML = response.data;
+        list.style.display = 'block';
+        hideSpinner();
     });
+}
+
+
+function getInfo(code){
+    showSpinner();
+    axios.get(`/api/resource/${code}`).then(response => {
+        //Save the response in the messages array to display on the chat view
+        document.querySelector('.lounge-list').style.display = 'none';
+        document.body.innerHTML += response.data;
+        hideSpinner();
+
+        $(document).ready(function(){
+            $('.owl-carousel').owlCarousel({
+                loop:true,
+                margin:10,
+                //nav:true,
+                dots:true,
+                autoplay:true,
+                responsive:{
+                    0:{
+                        items:1
+                    },
+                    600:{
+                        items:1
+                    },
+                    1000:{
+                        items:1
+                    }
+                }
+            })
+        });
+    });
+}
+
+function backToList(){
+    document.querySelector('.lounge-list').style.display = 'block';
+    document.querySelector('.lounge-single').remove();
 }
 
 function showSpinner(){
@@ -60,5 +106,5 @@ function showSpinner(){
 }
 
 function hideSpinner(){
-    document.querySelector('.loading').classList.add('hidden');;
+    document.querySelector('.loading').classList.add('hidden');
 }
