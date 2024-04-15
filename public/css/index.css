@@ -198,7 +198,7 @@ body {
 
 .lounge-price__item{
   padding-bottom: 15px;
-  border-bottom: 1px solid rgba(53, 63, 71, 0.1);
+  border-top: 1px solid rgba(53, 63, 71, 0.1);
   padding-top: 10px;
 }
 
@@ -291,9 +291,7 @@ body {
 
 .lounge-single__info {
   display: flex;
-  padding-bottom: 20px;
   margin-bottom: 0;
-  border-bottom: 1px solid rgba(53, 63, 71, 0.1);
 }
 
 .lounge-single__photo {
@@ -302,6 +300,40 @@ body {
   position: relative;
   width: calc(60% - 18px) !important;
   margin-right: 18px;
+}
+
+.lounge-info__header{
+  margin-bottom: 20px;
+}
+.lounge-info__credentials{
+  display: flex;
+  width: calc(60% - 18px);
+  align-items: center;
+  padding: 11px 10px;
+  margin-bottom: 15px;
+  background-color: rgb(241, 242, 246);
+  border-radius: 10px;
+}
+
+.lounge-info__credentials div{
+  margin-left: 9px;
+}
+
+.lounge-info__credentials-item{
+  display: flex;
+  align-items: center;
+}
+
+.lounge-info__credentials-item-phone{
+  margin-right: 10px;
+}
+.lounge-info__credentials-item span{
+  margin-left: 9px;
+}
+
+.lounge-info__description{
+  margin-top: 5px;
+  margin-bottom: 22px;
 }
 
 .lounge-single__photo img {

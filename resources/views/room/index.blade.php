@@ -1,4 +1,5 @@
 <div class="lounge-single">
+    <p class="text-muted lounge-info__header">{{$resource->airport->name}} • {{$resource->terminal}} • {{$resource->location}} • {{$resource->schedule}}</p>
     <div class="lounge-single__info">
         <div class="lounge-single__photo owl-carousel owl-theme">
             @foreach($resource->getMedia() as $media)
@@ -16,6 +17,25 @@
             @endforelse
         </ul>
     </div>
+    <div class="lounge-info__credentials">
+        @if(!empty($resource->phone))
+            <div class="lounge-info__credentials-item lounge-info__credentials-item-phone">
+                <img src="images/icons/phone.svg">
+                <span>{{$resource->phone}}</span>
+            </div>
+        @endif
+        @if(!empty($resource->organization->name))
+            <div class="lounge-info__credentials-item">
+                <img src="images/icons/biz-zone.svg">
+                <span>{{$resource->organization->name}}</span>
+            </div>
+        @endif
+    </div>
+    @if(!empty($resource->description))
+        <div class="lounge-info__description">
+            <p>{{$resource->description}}</p>
+        </div>
+    @endif
     @foreach($resource->getRates() as $rate)
         @foreach($rate->costs as $cost)
             <div class="lounge-price__item">
