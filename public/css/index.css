@@ -307,7 +307,6 @@ body {
 }
 .lounge-info__credentials{
   display: flex;
-  width: calc(60% - 18px);
   align-items: center;
   padding: 11px 10px;
   margin-bottom: 15px;

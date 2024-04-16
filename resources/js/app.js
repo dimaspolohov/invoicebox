@@ -6,8 +6,11 @@ import owlCarousel from 'owl.carousel';
 
 window.getInfo = getInfo;
 window.backToList = backToList;
+window.createOrder = createOrder;
 
 invoiceboxMinapp.connect();
+
+console.log(invoiceboxMinapp);
 
 let list = document.getElementById('lounge-list');
 let formBox = document.getElementById('lounge-search');
@@ -23,8 +26,9 @@ if(import.meta.env.VITE_DEBUG === 'true'){
         userName: 'Иван Иванов',
         userPhone: '+71231234567'
     }
-    process_connection(initial_data, ['3M9X'])
+    process_connection(initial_data, ['LED'])
 }
+
 invoiceboxMinapp.getInitialData().then((initialData) => {
     console.log(initialData);
     invoiceboxMinapp.getMetaDataValues(["arrivalAirport", "departureAirport"]).then((airportData) => {
@@ -112,4 +116,43 @@ function showSpinner(){
 
 function hideSpinner(){
     document.querySelector('.loading').classList.add('hidden');
+}
+
+function createOrder(resourceID, cityID){
+    if(import.meta.env.VITE_DEBUG === 'true'){
+        var initial_data = {
+            minappType: 'suborder', //suborder or order
+            orderContainerId: '3c15a3d1-3da8-4ba8-87e5-2dba828299fa',
+            shopId: 123,
+            userEmail: 'email@example.com',
+            userName: 'Иван Иванов',
+            userPhone: '+71231234567'
+        }
+
+        let data = {
+            resourceID: resourceID,
+            cityID: cityID,
+            contactName: initial_data.userName,
+            contactEmail: initial_data.userEmail,
+            contactPhone: initial_data.userPhone,
+        };
+        orderRequest(data);
+    }else{
+        invoiceboxMinapp.getInitialData().then((initialData) => {
+            let data = {
+                resourceID: resourceID,
+                cityID: cityID,
+                contactName: initialData.userName,
+                contactEmail: initialData.userEmail,
+                contactPhone: initialData.userPhone,
+            };
+            orderRequest(data);
+        });
+    }
+}
+
+function orderRequest(data){
+    axios.post(`/api/order`, data).then(response => {
+        console.log(response);
+    });
 }

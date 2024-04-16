@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\ResourceController;
 use App\Http\Controllers\WidgetController;
+use App\Http\Controllers\OrderController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,6 +16,8 @@ use App\Http\Controllers\WidgetController;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
+
+Route::get('/', [WidgetController::class, 'index']);
 
 Route::prefix('organization')
     ->controller(OrganizationController::class)
@@ -30,7 +33,7 @@ Route::controller(ResourceController::class)->prefix('resource')->group(function
     Route::get('{code}', 'show')->name('view');
 });
 
-Route::controller(WidgetController::class)->group(function()
+Route::controller(OrderController::class)->prefix('order')->group(function()
 {
-    Route::get('/', 'index');
+    Route::post('', 'create');
 });
