@@ -30,12 +30,18 @@ class ResourceController extends Controller
             $this->resourceService->take($request->take);
         }
 
-        if(isset($request->pattern))
-        {
-            $this->resourceService->addParam('pattern', $request->pattern);
-        }
+        $resources = [];
 
-        $resources = $this->resourceService->getAll();
+        if(isset($request->pattern) && is_array($request->pattern))
+        {
+            foreach ($request->pattern as $pattern){
+                $this->resourceService->addParam('pattern', $pattern);
+                $resourcesNew = $this->resourceService->getAll();
+                if(!is_null($resourcesNew)){
+                    $resources = array_merge($resources, $resourcesNew);
+                }
+            }
+        }
 
         return view('room.items', compact('resources'));
 

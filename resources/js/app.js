@@ -23,36 +23,41 @@ if(import.meta.env.VITE_DEBUG === 'true'){
         userName: 'Иван Иванов',
         userPhone: '+71231234567'
     }
-    process_connection(initial_data, '3M9X')
+    process_connection(initial_data, ['3M9X'])
 }
-invoiceboxMinapp.getInitialData().then((initial_data) => {
-    console.log(initial_data);
-    let airportData = invoiceboxMinapp.getMetaDataValue(["arrivalAirport", "departureAirport"]);
-    console.log(airportData);
-    let searchString = airportData.arrivalAirport.iataCode //airportData.departureAirport.iataCode
-    process_connection(initial_data, searchString);
+invoiceboxMinapp.getInitialData().then((initialData) => {
+    console.log(initialData);
+    invoiceboxMinapp.getMetaDataValues(["arrivalAirport", "departureAirport"]).then((airportData) => {
+        var searchArray = [];
+        airportData.forEach((element) => {
+            searchArray.push(element.iataCode)
+        });
+        console.log(searchArray);
+        process_connection(initialData, searchArray);
+    });
+
 });
 
 
-function process_connection(initial_data, searchString = ''){
+function process_connection(initial_data, searchArray = []){
     if(initial_data.minappType === 'suborder'){
-        search(searchString);
+        search(searchArray);
     }else if(initial_data.minappType === 'order'){
         formBox.style.display = 'block';
         let form = document.getElementById('lounge-search-form');
         form.addEventListener("submit", function(e){
             e.preventDefault();
             let searchString = document.getElementById('search-field').value;
-            search(searchString);
+            search([searchString]);
         });
     }
 }
 
-function search(searchString){
+function search(searchArray){
     showSpinner();
     axios.get(`/api/resource`, {
         params: {
-            pattern: searchString,
+            pattern: searchArray,
             take: 20,
             skip: 0,
         }

@@ -16,7 +16,7 @@ class IndexResourcesRequest extends FormRequest
         return [
             'take' => 'nullable|integer',
             'skip' => 'nullable|integer',
-            'pattern' => 'nullable|string',
+            'pattern' => 'nullable|array',
         ];
     }
 }
