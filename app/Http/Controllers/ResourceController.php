@@ -43,6 +43,10 @@ class ResourceController extends Controller
             }
         }
 
+        if(empty($resources)){
+            throw new \Exception('Бизнес залы не найдены');
+        }
+
         return view('room.items', compact('resources'));
 
         /*return $this->collection(

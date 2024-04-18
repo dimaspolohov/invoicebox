@@ -15,6 +15,7 @@ class OrderCreateRequest extends FormRequest
     {
         return [
             'resourceID' => 'nullable|string',
+            'orderContainerId' => 'nullable|string',
             'cityID' => 'nullable|string',
             'contactName' => 'nullable|string',
             'contactEmail' => 'nullable|string',

@@ -26,7 +26,7 @@ if(import.meta.env.VITE_DEBUG === 'true'){
         userName: 'Иван Иванов',
         userPhone: '+71231234567'
     }
-    process_connection(initial_data, ['LED'])
+    process_connection(initial_data, ['qwe'])
 }
 
 invoiceboxMinapp.getInitialData().then((initialData) => {
@@ -39,7 +39,6 @@ invoiceboxMinapp.getInitialData().then((initialData) => {
         console.log(searchArray);
         process_connection(initialData, searchArray);
     });
-
 });
 
 
@@ -69,7 +68,10 @@ function search(searchArray){
         //Save the response in the messages array to display on the chat view
         list.innerHTML = response.data;
         list.style.display = 'block';
+        resizeWindow();
         hideSpinner();
+    }, (error) => {
+        invoiceboxMinapp.disconnect();
     });
 }
 
@@ -100,8 +102,15 @@ function getInfo(code){
                         items:1
                     }
                 }
-            })
+            });
         });
+
+        setTimeout(function tick() {
+            resizeWindow();
+        }, 700);
+
+    }, (error) => {
+        invoiceboxMinapp.disconnect();
     });
 }
 
@@ -120,21 +129,13 @@ function hideSpinner(){
 
 function createOrder(resourceID, cityID){
     if(import.meta.env.VITE_DEBUG === 'true'){
-        var initial_data = {
-            minappType: 'suborder', //suborder or order
-            orderContainerId: '3c15a3d1-3da8-4ba8-87e5-2dba828299fa',
-            shopId: 123,
-            userEmail: 'email@example.com',
-            userName: 'Иван Иванов',
-            userPhone: '+71231234567'
-        }
-
         let data = {
             resourceID: resourceID,
             cityID: cityID,
             contactName: initial_data.userName,
             contactEmail: initial_data.userEmail,
             contactPhone: initial_data.userPhone,
+            orderContainerId: initial_data.orderContainerId,
         };
         orderRequest(data);
     }else{
@@ -145,6 +146,7 @@ function createOrder(resourceID, cityID){
                 contactName: initialData.userName,
                 contactEmail: initialData.userEmail,
                 contactPhone: initialData.userPhone,
+                orderContainerId: initialData.orderContainerId,
             };
             orderRequest(data);
         });
@@ -154,5 +156,16 @@ function createOrder(resourceID, cityID){
 function orderRequest(data){
     axios.post(`/api/order`, data).then(response => {
         console.log(response);
+    }, (error) => {
+        console.log(error);
     });
+}
+
+function resizeWindow(plus = 0){
+    var body = document.body,
+        html = document.documentElement;
+
+    var height = Math.max( body.scrollHeight, body.offsetHeight,
+        html.clientHeight, html.scrollHeight, html.offsetHeight );
+    invoiceboxMinapp.onHeightChange(height + plus);
 }

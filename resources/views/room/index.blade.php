@@ -22,16 +22,16 @@
                 @endif
             </div>
         </div>
-        <ul class="lounge-single__list">
-            @if(!empty($resource->features))
+        @if(!empty($resource->features))
+            <ul class="lounge-single__list">
                 @foreach($resource->features as $feature)
                     <li class="lounge-single__list-item">
                         <img src="images/icons/{{$feature}}.svg" alt="{{$features[$feature]}}">
                         <span>{{$features[$feature]}}</span>
                     </li>
                 @endforeach
-            @endif
-        </ul>
+            </ul>
+        @endif
     </div>
 
     @if(!empty($resource->description))

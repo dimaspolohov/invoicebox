@@ -5,6 +5,7 @@ use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\ResourceController;
 use App\Http\Controllers\WidgetController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\SuccessController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,7 +18,9 @@ use App\Http\Controllers\OrderController;
 |
 */
 
-Route::get('/', [WidgetController::class, 'index']);
+Route::get('/', [WidgetController::class, 'index'])->name('home');
+
+Route::get('/success', [SuccessController::class, 'index'])->name('success');
 
 Route::prefix('organization')
     ->controller(OrganizationController::class)
