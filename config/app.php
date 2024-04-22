@@ -191,6 +191,7 @@ return [
         'auth_base_url' => env('AIRPORTS_API_AUTH_BASE_URL'),
         'client_id' => env('AIRPORTS_API_CLIENT_ID'),
         'client_secret' => env('AIRPORTS_API_CLIENT_SECRET'),
+        'contract' => env('AIRPORTS_API_CONTRACT'),
         'scope' => env('AIRPORTS_API_SCOPE', 'ResourceServerApi'),
         'grand_type' => env('AIRPORTS_API_GRAND_TYPE', 'client_credentials'),
     ],

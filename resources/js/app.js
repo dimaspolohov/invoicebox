@@ -17,7 +17,12 @@ let formBox = document.getElementById('lounge-search');
 list.style.display = 'none';
 formBox.style.display = 'none';
 
+let debug = false;
 if(import.meta.env.VITE_DEBUG === 'true'){
+    debug = true;
+}
+
+if(debug){
     var initial_data = {
         minappType: 'suborder', //suborder or order
         orderContainerId: '3c15a3d1-3da8-4ba8-87e5-2dba828299fa',
@@ -26,7 +31,15 @@ if(import.meta.env.VITE_DEBUG === 'true'){
         userName: 'Иван Иванов',
         userPhone: '+71231234567'
     }
-    process_connection(initial_data, ['qwe'])
+    var metaData = {
+        flightNumber: 'UT123',
+        underName: 'Ivanov Ivan',
+        departureTime: '2024-05-25T01:00:00+00:00',
+        arrivalTime: '2024-05-25T03:00:00+00:00',
+        departureAirport: 'DME',
+        arrivalAirport: 'SVX',
+    }
+    process_connection(initial_data, [metaData.arrivalAirport, metaData.departureAirport])
 }
 
 invoiceboxMinapp.getInitialData().then((initialData) => {
@@ -76,9 +89,13 @@ function search(searchArray){
 }
 
 
-function getInfo(code){
+async function getInfo(code, resourceID, resourceAirportCode){
     showSpinner();
-    axios.get(`/api/resource/${code}`).then(response => {
+    const orderData = await getOrderData(resourceID, resourceAirportCode);
+
+    axios.get(`/api/resource/${code}`,{
+        params: orderData
+    }).then(response => {
         //Save the response in the messages array to display on the chat view
         document.querySelector('.lounge-list').style.display = 'none';
         document.body.innerHTML += response.data;
@@ -127,30 +144,82 @@ function hideSpinner(){
     document.querySelector('.loading').classList.add('hidden');
 }
 
-function createOrder(resourceID, cityID){
-    if(import.meta.env.VITE_DEBUG === 'true'){
-        let data = {
+async function getOrderData(resourceID, resourceAirportCode){
+    var data;
+
+    if(debug){
+        data = {
             resourceID: resourceID,
-            cityID: cityID,
+            resourceAirport: resourceAirportCode,
             contactName: initial_data.userName,
             contactEmail: initial_data.userEmail,
             contactPhone: initial_data.userPhone,
             orderContainerId: initial_data.orderContainerId,
+            flightNumber: metaData.flightNumber,
+            underName: metaData.underName,
+            departureTime: metaData.departureTime,
+            arrivalTime: metaData.arrivalTime,
+            departureAirport: metaData.departureAirport,
+            arrivalAirport: metaData.arrivalAirport,
         };
-        orderRequest(data);
+
+        return data;
     }else{
-        invoiceboxMinapp.getInitialData().then((initialData) => {
-            let data = {
-                resourceID: resourceID,
-                cityID: cityID,
-                contactName: initialData.userName,
-                contactEmail: initialData.userEmail,
-                contactPhone: initialData.userPhone,
-                orderContainerId: initialData.orderContainerId,
-            };
-            orderRequest(data);
+
+        const initialData= await invoiceboxMinapp.getInitialData();
+        const underData= await invoiceboxMinapp.getMetaDataValues(["underName", "arrivalAirport", "departureAirport"]);
+        const flightData= await invoiceboxMinapp.getMetaDataValues(["flightNumber", "departureTime", "arrivalTime"]);
+
+        let data = {
+            resourceID: resourceID,
+            resourceAirport: resourceAirportCode,
+            contactName: initialData.userName,
+            contactEmail: initialData.userEmail,
+            contactPhone: initialData.userPhone,
+            orderContainerId: initialData.orderContainerId,
+            underName: '',
+            flightNumber: '',
+            departureAirport: '',
+            departureTime: '',
+            arrivalAirport: '',
+            arrivalTime: '',
+        };
+
+        underData.forEach((element, index) => {
+            if(element['@type'] === 'Person'){
+                data.underName = element.name;
+            }
+
+            if(element['@type'] === 'Airport' && index === 1){
+                data.arrivalAirport = element.iataCode;
+            }
+
+            if(element['@type'] === 'Airport' && index === 2){
+                data.departureAirport = element.iataCode;
+            }
         });
+
+        flightData.forEach((element, index) => {
+            if(index === 0){
+                data.flightNumber = element;
+            }
+
+            if(index === 1){
+                data.departureTime = element;
+            }
+
+            if(index === 2){
+                data.arrivalTime = element;
+            }
+        });
+
+        return data;
     }
+}
+
+async function createOrder(resourceID, resourceAirportCode) {
+    const orderData = await getOrderData(resourceID, resourceAirportCode);
+    orderRequest(orderData);
 }
 
 function orderRequest(data){

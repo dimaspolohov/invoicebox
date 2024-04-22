@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\OrderCreateRequest;
 use App\Http\Transformers\ResourceTransformer;
+use App\Services\AirportApi\OrderService;
 use App\Services\AirportApi\ResourceService;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -14,6 +16,7 @@ class ResourceController extends Controller
 {
     public function __construct(
         protected readonly ResourceService $resourceService,
+        protected readonly OrderService $orderService,
     )
     {
     }
@@ -55,13 +58,15 @@ class ResourceController extends Controller
         );*/
     }
 
-    public function show(string $code): Factory|View
+    public function show(string $code, OrderCreateRequest $request): Factory|View
     {
-        $resource = $this->resourceService->withMedia()->withRates()->withAdditionalServices()->get($code);
+        $resource = $this->resourceService->withMedia()->get($code);
+
+        $order = $this->orderService->buildOrderRequest($request)->onlyRate()->create();
 
         $features = config('features');
 
-        return view('room.index', compact('resource', 'features'));
+        return view('room.index', compact('resource', 'features', 'order'));
 
         /*return $this->item(
             $resource,

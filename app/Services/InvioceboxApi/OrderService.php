@@ -27,9 +27,14 @@ class OrderService
         try {
             $orderData->setMerchantId($order->merchantId);
             $orderData->setOrderId($order->orderId);
+
+            if(!empty($order->orderContainerId)){
+                $orderData->setParentId($order->orderContainerId);
+            }
+
             $orderData->setCurrency($order->currency);
             $orderData->setLanguage($order->language);
-            $orderData->setExpirationDate($order->expirationDay);
+            $orderData->setExpirationDate($order->getExpiryDate());
 
             $customerItem = new Customer();
             $customerItem->setName($order->customer->name);

@@ -6,9 +6,9 @@ trait HasRate
 {
     protected array $params = [];
 
-    public function addParam(string $key, $value): void
+    public function setRate(): void
     {
-        $this->params[$key] = $value;
+        $this->params['rate'] = 'true';
     }
 
     public function getParams(): array

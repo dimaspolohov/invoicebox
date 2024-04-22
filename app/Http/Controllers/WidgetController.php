@@ -8,9 +8,7 @@ use Illuminate\Contracts\View\View;
 
 class WidgetController extends Controller
 {
-    public function __construct(
-        protected readonly ResourceController $resourceController,
-    )
+    public function __construct()
     {
     }
 

@@ -36,24 +36,20 @@
 
     @if(!empty($resource->description))
         <div class="lounge-info__description">
-            <p>{{$resource->description}}</p>
+            <p>{!! $resource->description !!}</p>
         </div>
     @endif
-    @foreach($resource->getRates() as $rate)
-        @foreach($rate->costs as $cost)
-            <div class="lounge-price__item">
-                <div class="lounge-single__price">
-                    <span class="lounge-single__price-text">{{$cost['category']}}</span>
-                    <span class="lounge-single__price-number">{{$cost['value']}} ₽</span>
-                </div>
-                <div class="lounge-submit_buttons">
-                    @if($loop->last)
-                        <button class="btn btn--yellow lounge-single__submit back-button" onclick="backToList()">Вернуться к списку залов</button>
-                    @endif
-                    <button class="btn btn--yellow lounge-single__submit" onclick="createOrder('{{$resource->id}}', '{{$resource->airport->city->id}}')">Добавить в заказ</button>
-                </div>
 
-            </div>
-        @endforeach
-    @endforeach
+    <div class="lounge-price__item">
+        <div class="lounge-single__price">
+            <span class="lounge-single__price-text">{{$order->contactName}}</span>
+            <span class="lounge-single__price-number">{{$order->total}} ₽</span>
+        </div>
+        <div class="lounge-submit_buttons">
+            <button class="btn btn--yellow lounge-single__submit back-button" onclick="backToList()">Вернуться к списку залов</button>
+
+            <button class="btn btn--yellow lounge-single__submit" onclick="createOrder('{{$resource->id}}', '{{$resource->airport->code}}')">Добавить в заказ</button>
+        </div>
+
+    </div>
 </div>

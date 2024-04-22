@@ -44,9 +44,7 @@ class ResourceService extends ApiService
             return null;
         }
 
-        $resource =  $this->buildResource($response->json());
-
-        return $resource;
+        return $this->buildResource($response->json());
     }
 
     public function getAll(): ?array
@@ -91,6 +89,7 @@ class ResourceService extends ApiService
             terminal: $args['terminal'],
             location: $args['location'],
             schedule: $args['schedule'],
+            description: $args['description'],
             features: $args['features'],
         );
 

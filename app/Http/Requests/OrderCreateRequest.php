@@ -14,12 +14,18 @@ class OrderCreateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'resourceID' => 'nullable|string',
+            'resourceID' => 'string',
+            'resourceAirport' => 'string',
             'orderContainerId' => 'nullable|string',
-            'cityID' => 'nullable|string',
             'contactName' => 'nullable|string',
             'contactEmail' => 'nullable|string',
             'contactPhone' => 'nullable|string',
+            'flightNumber' => 'nullable|string',
+            'arrivalTime' => 'nullable|string',
+            'arrivalAirport' => 'nullable|string',
+            'departureTime' => 'nullable|string',
+            'departureAirport' => 'nullable|string',
+            'underName' => 'nullable|string',
         ];
     }
 }
