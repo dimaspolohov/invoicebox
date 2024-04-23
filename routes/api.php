@@ -20,7 +20,13 @@ use App\Http\Controllers\SuccessController;
 
 Route::get('/', [WidgetController::class, 'index'])->name('home');
 
-Route::get('/success', [SuccessController::class, 'index'])->name('success');
+Route::prefix('success')
+     ->controller(SuccessController::class)
+     ->group(function()
+     {
+         Route::get('{orderId}/confirm', 'index')->name('order.confirm');
+         Route::get('{orderId}', 'show')->name('order.show');
+     });
 
 Route::prefix('organization')
     ->controller(OrganizationController::class)

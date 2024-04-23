@@ -13,10 +13,12 @@ class Order
         public string $currency,
         public string $language,
         public string $description,
-        public string $successUrl,
         public string $type,
         public string $paymentType,
+        public string $successUrl,
+        public string $notificationUrl,
         public string $returnUrl,
+        public string $failUrl,
         public string $expirationIncrement,
         public Customer $customer,
         public ?int $vatAmount = 0,
@@ -24,8 +26,6 @@ class Order
         public ?string $measure = '',
         public ?int $measureCode = 796,
         public ?string $orderContainerId = '',
-        public ?string $notificationUrl = '',
-        public ?string $failUrl = '',
     )
     {
     }

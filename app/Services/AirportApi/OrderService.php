@@ -12,17 +12,38 @@ use App\Services\AirportApi\Entities\OrderRequest;
 use App\Services\AirportApi\Entities\Order;
 use App\Services\AirportApi\Entities\Resource;
 use App\Services\AirportApi\Traits\HasRate;
+use App\Services\AirportApi\Traits\HasPay;
 use Illuminate\Support\Facades\Http;
 
 class OrderService extends ApiService
 {
-    use HasRate, BuildingError;
+    use HasRate, HasPay, BuildingError;
 
     protected OrderRequest $orderRequest;
 
     public function __construct()
     {
         $this->baseUrl = config('app.airports_api.base_url') . 'orders';
+    }
+
+    public function getOne(string $code): Order
+    {
+        $response = Http::withHeaders($this->getHeaders())
+                        ->get($this->baseUrl . '/' . $code);
+
+        if($response->status() >= 400)
+        {
+            if(!empty($response->json()['errors'])){
+                foreach ($response->json()['errors'] as $key => $error){
+                    $this->addError($key, $error[0]);
+                }
+                throw new Exception($this->getErrors());
+            }else{
+                throw new Exception('Error order creation');
+            }
+        }
+
+        return $this->buildOrderResponse($response->json());
     }
 
     /**
@@ -48,6 +69,26 @@ class OrderService extends ApiService
         return $this->buildOrderResponse($response->json());
     }
 
+    public function pay(int $id): Order
+    {
+        $response = Http::withHeaders($this->getHeaders())
+            ->patch($this->baseUrl. '/' . $id . '/pay', $this->getPaymentOptions());
+
+        if($response->status() >= 400)
+        {
+            if(!empty($response->json()['errors'])){
+                foreach ($response->json()['errors'] as $key => $error){
+                    $this->addError($key, $error[0]);
+                }
+                throw new Exception($this->getErrors());
+            }else{
+                throw new Exception('Error order creation');
+            }
+        }
+
+        return $this->buildOrderResponse($response->json());
+    }
+
     protected function buildOrderResponse(array $args): Order
     {
         $resource = $args['spans'][0]['resources'][0]['resource'];
@@ -55,6 +96,7 @@ class OrderService extends ApiService
         return new Order(
             contactName: $args['contactName'],
             total: $args['total'],
+            status: $args['status'],
             resource: new Resource(
                 id: $resource['id'],
                 code: $resource['code'],

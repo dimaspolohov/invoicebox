@@ -37,10 +37,12 @@ class OrderController extends Controller
                     currency: 'RUB',
                     language: 'ru',
                     description: 'Оплата бизнес-зала по заказу №'.$order->id,
-                    successUrl: route('success'),
                     type: 'commodity',
                     paymentType: 'full_prepayment',
+                    successUrl: route('order.show', ['orderId' => $order->id]),
+                    notificationUrl: route('order.confirm', ['orderId' => $order->id]),
                     returnUrl: route('home'),
+                    failUrl: route('order.show', ['orderId' => $order->id]),
                     expirationIncrement: '+1 week',
                     customer: new Customer(
                         name: $request->contactName,
