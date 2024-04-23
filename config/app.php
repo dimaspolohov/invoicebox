@@ -201,5 +201,6 @@ return [
         'shop_id' => env('INVOICEBOX_SHOP_ID'),
         'token' => env('INVOICEBOX_TOKEN'),
         'key' => env('INVOICEBOX_KEY'),
+        'sub_version' => env('INVOICEBOX_API_SUBVERSION'),
     ],
 ];

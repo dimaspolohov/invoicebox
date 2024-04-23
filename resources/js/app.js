@@ -10,8 +10,6 @@ window.createOrder = createOrder;
 
 invoiceboxMinapp.connect();
 
-console.log(invoiceboxMinapp);
-
 let list = document.getElementById('lounge-list');
 let formBox = document.getElementById('lounge-search');
 list.style.display = 'none';
@@ -25,7 +23,7 @@ if(import.meta.env.VITE_DEBUG === 'true'){
 if(debug){
     var initial_data = {
         minappType: 'suborder', //suborder or order
-        orderContainerId: '3c15a3d1-3da8-4ba8-87e5-2dba828299fa',
+        orderContainerId: '8953450a-9f49-42bd-a2c1-69876a3c42c6',
         shopId: 123,
         userEmail: 'email@example.com',
         userName: 'Иван Иванов',
@@ -43,13 +41,11 @@ if(debug){
 }
 
 invoiceboxMinapp.getInitialData().then((initialData) => {
-    console.log(initialData);
     invoiceboxMinapp.getMetaDataValues(["arrivalAirport", "departureAirport"]).then((airportData) => {
         var searchArray = [];
         airportData.forEach((element) => {
             searchArray.push(element.iataCode)
         });
-        console.log(searchArray);
         process_connection(initialData, searchArray);
     });
 });
@@ -218,15 +214,23 @@ async function getOrderData(resourceID, resourceAirportCode){
 }
 
 async function createOrder(resourceID, resourceAirportCode) {
+    const errorBoxSelector = document.querySelector('.resource-error');
+    if(errorBoxSelector){
+        errorBoxSelector.remove();
+    }
+    showSpinner();
     const orderData = await getOrderData(resourceID, resourceAirportCode);
     orderRequest(orderData);
 }
 
 function orderRequest(data){
     axios.post(`/api/order`, data).then(response => {
-        console.log(response);
+        hideSpinner();
+        // Do something
     }, (error) => {
-        console.log(error);
+        hideSpinner();
+        let errorBox = `<span class="resource-error">${error.response.data.message}</span>`;
+        document.querySelector('.lounge-submit_buttons').insertAdjacentHTML('beforebegin', errorBox);
     });
 }
 

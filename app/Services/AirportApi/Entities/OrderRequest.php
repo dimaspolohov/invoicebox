@@ -10,10 +10,10 @@ class OrderRequest
     public function __construct(
         public string $contractId,
         public string $resourceId,
+        public string $type,
         public Flight $flight,
         public Passanger $passanger,
         public Contact $contact,
-        public string $type = 'Standard',
     )
     {
     }

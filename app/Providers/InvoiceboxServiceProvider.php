@@ -18,7 +18,8 @@ class InvoiceboxServiceProvider extends ServiceProvider
             $config = [
                 'shop_id' => config('app.invoicebox.shop_id'),
                 'token' => config('app.invoicebox.token'),
-                'key' => config('app.invoicebox.key')
+                'key' => config('app.invoicebox.key'),
+                'sub_version' => config('app.invoicebox.sub_version', 'v3')
             ];
 
             return new Invoicebox($version, $config);

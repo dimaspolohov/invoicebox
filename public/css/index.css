@@ -465,6 +465,7 @@ div.loading{
   width: 100%;
   height: 100%;
   background-color: rgba(16, 16, 16, 0.5);
+  z-index: 99999;
 }
 
 @-webkit-keyframes uil-ring-anim {
@@ -621,3 +622,14 @@ div.loading{
   animation: uil-ring-anim 1s linear infinite;
 }
 
+.resource-error{
+  display: flex;
+  justify-content: flex-end;
+  color: red;
+  margin-right: 15px;
+  margin-bottom: 10px;
+}
+
+.owl-carousel .owl-item img{
+  max-height: 600px;
+}
