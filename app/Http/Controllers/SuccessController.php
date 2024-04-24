@@ -25,7 +25,6 @@ class SuccessController extends Controller
     public function index(string $orderId, OrderNotificationRequest $request): void
     {
         Log::debug('Isset order notification: '. print_r($request, true));
-
         try{
             $order = $this->IBOrderService->get($request->id);
             Log::debug('Invoicebox order received: '. print_r($order, true));

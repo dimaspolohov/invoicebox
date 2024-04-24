@@ -3,7 +3,9 @@
     <li class="lounge-list__item lounge">
         <div class="lounge__block">
             <p>{{$resource->airport->city->name}}</p>
-            <p class="text-muted lounge__place">{{$resource->airport->name}} • {{$resource->terminal}} • {{$resource->location}} • {{$resource->schedule}}</p>
+            <p class="text-muted lounge__place">
+                @include('components.details')
+            </p>
         </div>
         <div class="lounge__action">
             {{--<div class="lounge__logo">

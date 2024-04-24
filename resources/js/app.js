@@ -21,21 +21,34 @@ if(import.meta.env.VITE_DEBUG === 'true'){
 }
 
 if(debug){
-    var initial_data = {
-        minappType: 'suborder', //suborder or order
-        orderContainerId: '8953450a-9f49-42bd-a2c1-69876a3c42c6',
-        shopId: 123,
-        userEmail: 'email@example.com',
-        userName: 'Иван Иванов',
-        userPhone: '+71231234567'
-    }
-    var metaData = {
-        flightNumber: 'UT123',
-        underName: 'Ivanov Ivan',
-        departureTime: '2024-05-25T01:00:00+00:00',
-        arrivalTime: '2024-05-25T03:00:00+00:00',
-        departureAirport: 'DME',
-        arrivalAirport: 'SVX',
+    var initial_data, metaData;
+    const miniappType = 'order';//suborder or order
+    if(miniappType === 'order'){
+        initial_data = {
+            minappType: miniappType,
+            shopId: 123,
+            userEmail: 'email@example.com',
+            userName: 'Иван Иванов',
+            userPhone: '+71231234567'
+        }
+        metaData = {}
+    }else{
+        initial_data = {
+            minappType: miniappType,
+            orderContainerId: '8953450a-9f49-42bd-a2c1-69876a3c42c6',
+            shopId: 123,
+            userEmail: 'email@example.com',
+            userName: 'Иван Иванов',
+            userPhone: '+71231234567'
+        }
+        metaData = {
+            flightNumber: 'UT123',
+            underName: 'Ivanov Ivan',
+            departureTime: '2024-05-25T01:00:00+00:00',
+            arrivalTime: '2024-05-25T03:00:00+00:00',
+            departureAirport: 'DME',
+            arrivalAirport: 'SVX',
+        }
     }
     process_connection(initial_data, [metaData.arrivalAirport, metaData.departureAirport])
 }

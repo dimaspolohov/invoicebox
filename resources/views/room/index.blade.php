@@ -1,5 +1,7 @@
 <div class="lounge-single">
-    <p class="text-muted lounge-info__header">{{$resource->airport->name}} • {{$resource->terminal}} • {{$resource->location}} • {{$resource->schedule}}</p>
+    <p class="text-muted lounge-info__header">
+        @include('components.details')
+    </p>
     <div class="lounge-single__info">
         <div class="lounge-single__photo">
             <div class="owl-carousel owl-theme">
