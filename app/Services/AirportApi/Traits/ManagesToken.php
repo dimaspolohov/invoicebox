@@ -22,8 +22,7 @@ trait ManagesToken
 
         $response = Http::asForm()->post($this->getBaseAuthUrl() . 'connect/token', $data);
 
-        if($response->status() >= 400)
-        {
+        if ($response->status() >= 400) {
             throw new Exception("Failed to obtain authorization token");
         }
 
@@ -37,8 +36,7 @@ trait ManagesToken
 
     public function getToken()
     {
-        if(!self::$token)
-        {
+        if (!self::$token) {
             $this->obtainToken();
         }
 

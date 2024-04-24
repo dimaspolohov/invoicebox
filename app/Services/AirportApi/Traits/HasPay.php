@@ -27,5 +27,5 @@ trait HasPay
         ];
     }
 
-    abstract function getQueryParameters(): array;
+    abstract public function getQueryParameters(): array;
 }

@@ -16,5 +16,5 @@ trait HasRate
         return $this->params;
     }
 
-    abstract function getQueryParameters(): array;
+    abstract public function getQueryParameters(): array;
 }

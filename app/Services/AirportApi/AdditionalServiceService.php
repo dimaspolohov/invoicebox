@@ -9,7 +9,8 @@ use App\Services\AirportApi\Traits\HasFilter;
 
 class AdditionalServiceService extends ApiService
 {
-    use HasPagination, HasFilter;
+    use HasPagination;
+    use HasFilter;
 
     public function __construct()
     {
@@ -21,15 +22,13 @@ class AdditionalServiceService extends ApiService
         $response = Http::withHeaders($this->getHeaders())
                     ->get($this->baseUrl . $code . '/services' . $this->prepareQueryString($this->getQueryParameters()));
 
-        if($response->status() >= 400 || !$response->json('data'))
-        {
+        if ($response->status() >= 400 || !$response->json('data')) {
             return null;
         }
 
         $services = [];
 
-        foreach($response['data'] as $s)
-        {
+        foreach ($response['data'] as $s) {
             $services[] = new AdditionalService(
                 id: $s['id'],
                 resourceId: $s['resource']['id'],

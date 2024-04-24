@@ -11,7 +11,6 @@ class Media
         public int $index,
         public string $path,
         public ?string $description = null,
-    )
-    {
+    ) {
     }
 }

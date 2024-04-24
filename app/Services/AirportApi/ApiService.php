@@ -7,11 +7,10 @@ use App\Services\AirportApi\Traits\ManagesToken;
 class ApiService
 {
     use ManagesToken;
-    
+
     public function __construct(
         protected string $baseUrl
-    )
-    {
+    ) {
     }
 
     protected function prepareQueryString(array $params): string
@@ -26,6 +25,6 @@ class ApiService
 
     protected function getHeaders(): array
     {
-        return ['Authorization' => 'Bearer '. $this->getToken()];
+        return ['Authorization' => 'Bearer ' . $this->getToken()];
     }
 }

@@ -10,7 +10,6 @@ class City
         public ?string $name = '',
         public ?string $zone = '',
         public ?string $country_id = '',
-    )
-    {
+    ) {
     }
 }

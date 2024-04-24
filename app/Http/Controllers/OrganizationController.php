@@ -11,16 +11,14 @@ class OrganizationController extends Controller
 {
     public function __construct(
         protected readonly OrganizationService $organizationService,
-    )
-    {
+    ) {
     }
 
     public function index(): Response|JsonResponse
     {
         $organizations = $this->organizationService->getAll();
 
-        if(!$organizations)
-        {
+        if (!$organizations) {
             return response(null, 404);
         }
 
@@ -34,8 +32,7 @@ class OrganizationController extends Controller
     {
         $organization = $this->organizationService->get($code);
 
-        if(!$organization)
-        {
+        if (!$organization) {
             return response(null, 404);
         }
 

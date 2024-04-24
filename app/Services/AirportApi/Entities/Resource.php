@@ -24,8 +24,7 @@ class Resource
         public ?array $features = null,
         public ?Airport $airport = null,
         public ?Organization $organization = null,
-    )
-    {
+    ) {
     }
 
     public function setAirport(Airport $airport): void
@@ -40,8 +39,7 @@ class Resource
 
     public function addMedia(Media|array $media): void
     {
-        if(is_array($media))
-        {
+        if (is_array($media)) {
             $this->media = array_merge($this->media, $media);
             return;
         }
@@ -56,8 +54,7 @@ class Resource
 
     public function addAdditionalServices(AdditionalService|array $service): void
     {
-        if(is_array($service))
-        {
+        if (is_array($service)) {
             $this->additionalServices = array_merge($this->additionalServices, $service);
             return;
         }
@@ -72,8 +69,7 @@ class Resource
 
     public function addRates(Rate|array $rate): void
     {
-        if(is_array($rate))
-        {
+        if (is_array($rate)) {
             $this->rates = array_merge($this->rates, $rate);
             return;
         }

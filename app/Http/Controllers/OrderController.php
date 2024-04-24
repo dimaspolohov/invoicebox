@@ -14,8 +14,7 @@ class OrderController extends Controller
     public function __construct(
         protected readonly OrderService $orderService,
         protected readonly IBOrderService $IBOrderService,
-    )
-    {
+    ) {
     }
 
     /**
@@ -25,18 +24,18 @@ class OrderController extends Controller
     {
         try {
             $order = $this->orderService->buildOrderRequest($request)->create();
-        }catch (Exception $exception){
-            throw new Exception('Ошибка создания заказа в AllAirports: '.$exception->getMessage());
+        } catch (Exception $exception) {
+            throw new Exception('Ошибка создания заказа в AllAirports: ' . $exception->getMessage());
         }
 
-        if(!empty($order->id)){
+        if (!empty($order->id)) {
             try {
                 $IBOrder = $this->IBOrderService->create(new IBOrder(
                     merchantId: config('app.invoicebox.shop_id'),
                     airportOrder: $order,
                     currency: config('app.invoicebox.currency'),
                     language: config('app.invoicebox.language'),
-                    description: 'Оплата бизнес-зала по заказу №'.$order->id,
+                    description: 'Оплата бизнес-зала по заказу №' . $order->id,
                     type: config('app.invoicebox.order_type'),
                     paymentType: config('app.invoicebox.payment_type'),
                     successUrl: route('order.show', ['orderId' => $order->id]),
@@ -56,8 +55,12 @@ class OrderController extends Controller
                     measureCode: config('app.invoicebox.measure_code'),
                     orderContainerId: $request->orderContainerId,
                 ));
-            }catch (Exception $exception){
-                throw new Exception('Ошибка создания заказа в Инвойсбокс: '.$exception->getMessage(), $exception->getCode());
+            } catch (Exception $exception) {
+                throw new Exception(
+                    'Ошибка создания заказа в Инвойсбокс: ' .
+                    $exception->getMessage(),
+                    $exception->getCode()
+                );
             }
         }
     }

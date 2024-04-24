@@ -17,36 +17,32 @@ class ResourceController extends Controller
     public function __construct(
         protected readonly ResourceService $resourceService,
         protected readonly OrderService $orderService,
-    )
-    {
+    ) {
     }
 
     public function index(IndexResourcesRequest $request): Factory|View
     {
-        if(isset($request->skip))
-        {
+        if (isset($request->skip)) {
             $this->resourceService->skip($request->skip);
         }
 
-        if(isset($request->take))
-        {
+        if (isset($request->take)) {
             $this->resourceService->take($request->take);
         }
 
         $resources = [];
 
-        if(isset($request->pattern) && is_array($request->pattern))
-        {
-            foreach ($request->pattern as $pattern){
+        if (isset($request->pattern) && is_array($request->pattern)) {
+            foreach ($request->pattern as $pattern) {
                 $this->resourceService->addParam('pattern', $pattern);
                 $resourcesNew = $this->resourceService->getAll();
-                if(!is_null($resourcesNew)){
+                if (!is_null($resourcesNew)) {
                     $resources = array_merge($resources, $resourcesNew);
                 }
             }
         }
 
-        if(empty($resources)){
+        if (empty($resources)) {
             throw new \Exception('Бизнес залы не найдены');
         }
 

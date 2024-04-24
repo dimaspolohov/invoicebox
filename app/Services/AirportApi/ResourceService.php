@@ -12,7 +12,8 @@ use App\Services\AirportApi\AdditionalServiceService;
 
 class ResourceService extends ApiService
 {
-    use HasPagination, HasFilter;
+    use HasPagination;
+    use HasFilter;
 
     protected MediaService $mediaService;
     protected OrganizationService $organizationService;
@@ -39,8 +40,7 @@ class ResourceService extends ApiService
         $response = Http::withHeaders($this->getHeaders())
                     ->get($this->baseUrl . '/' . $code);
 
-        if($response->status() >= 400)
-        {
+        if ($response->status() >= 400) {
             return null;
         }
 
@@ -52,15 +52,13 @@ class ResourceService extends ApiService
         $response = Http::withHeaders($this->getHeaders())
                     ->get($this->baseUrl . $this->prepareQueryString($this->getQueryParameters()));
 
-        if($response->status() >= 400 || !$response->json('data'))
-        {
+        if ($response->status() >= 400 || !$response->json('data')) {
             return null;
         }
 
         $resources = [];
 
-        foreach($response['data'] as $r)
-        {
+        foreach ($response['data'] as $r) {
             $resource =  $this->buildResource($r);
             $resources[] = $resource;
         }
@@ -93,41 +91,33 @@ class ResourceService extends ApiService
             features: $args['features'],
         );
 
-        if($this->loadMedia)
-        {
+        if ($this->loadMedia) {
             $media = $this->mediaService->getAll($resource->code);
-            if($media)
-            {
+            if ($media) {
                 $resource->addMedia($media);
             }
         }
 
-        if($this->loadAdditionalServices)
-        {
+        if ($this->loadAdditionalServices) {
             $services = $this->additionalServicesService->getAll($resource->code);
-            if($services)
-            {
+            if ($services) {
                 $resource->addAdditionalServices($services);
             }
         }
 
-        if($this->loadRates)
-        {
+        if ($this->loadRates) {
             $rates = $this->ratesService->getAll($resource->code);
-            if($rates)
-            {
+            if ($rates) {
                 $resource->addRates($rates);
             }
         }
 
-        if($airport = $args['airport'] ?? null)
-        {
+        if ($airport = $args['airport'] ?? null) {
             $airport = $this->airportService->get($airport['id']);
             $resource->setAirport($airport);
         }
 
-        if($organization = $args['organization'] ?? null)
-        {
+        if ($organization = $args['organization'] ?? null) {
             $organization = $this->organizationService->get($organization['id']);
             $resource->setOrganization($organization);
         }

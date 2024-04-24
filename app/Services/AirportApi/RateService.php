@@ -11,7 +11,8 @@ use App\Services\AirportApi\Traits\HasFilter;
 
 class RateService extends ApiService
 {
-    use HasPagination, HasFilter;
+    use HasPagination;
+    use HasFilter;
 
     public function __construct(string $apiBaseUrl)
     {
@@ -22,9 +23,8 @@ class RateService extends ApiService
     {
         $response = Http::withHeaders($this->getHeaders())
                     ->get($this->baseUrl . '/' . $code);
-        
-        if($response->status() >= 400)
-        {
+
+        if ($response->status() >= 400) {
             return null;
         }
 
@@ -38,8 +38,7 @@ class RateService extends ApiService
             flightDirection: $response['flightDirection'],
         );
 
-        if($airport = $response['airport'] ?? null)
-        {
+        if ($airport = $response['airport'] ?? null) {
             $resource->setAirport(new Airport(
                 id: $airport['id'],
                 code: $airport['code'] ?? null,
@@ -48,8 +47,7 @@ class RateService extends ApiService
             ));
         }
 
-        if($organization = $response['organization'] ?? null)
-        {
+        if ($organization = $response['organization'] ?? null) {
             $resource->setOrganization(new Organization(
                 id: $organization['id'],
                 code: $organization['code'] ?? null,
@@ -66,15 +64,13 @@ class RateService extends ApiService
         $response = Http::withHeaders($this->getHeaders())
                     ->get($this->baseUrl . $this->prepareQueryString($this->getQueryParameters()));
 
-        if($response->status() >= 400 || !$response->json('data'))
-        {
+        if ($response->status() >= 400 || !$response->json('data')) {
             return null;
         }
 
         $resources = [];
 
-        foreach($response['data'] as $r)
-        {
+        foreach ($response['data'] as $r) {
             $resource =  new Resource(
                 id: $r['id'],
                 code: $r['code'],
@@ -84,9 +80,8 @@ class RateService extends ApiService
                 mode: $r['mode'],
                 flightDirection: $r['flightDirection'],
             );
-    
-            if($airport = $r['airport'] ?? null)
-            {
+
+            if ($airport = $r['airport'] ?? null) {
                 $resource->setAirport(new Airport(
                     id: $airport['id'],
                     code: $airport['code'] ?? null,
@@ -94,9 +89,8 @@ class RateService extends ApiService
                     zone: $airport['zone'] ?? null,
                 ));
             }
-    
-            if($organization = $r['organization'] ?? null)
-            {
+
+            if ($organization = $r['organization'] ?? null) {
                 $resource->setOrganization(new Organization(
                     id: $organization['id'],
                     code: $organization['code'] ?? null,

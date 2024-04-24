@@ -5,17 +5,16 @@ namespace App\Services\InvioceboxApi;
 use Exception;
 use Invoicebox\Invoicebox;
 use Invoicebox\V3\Models\OrderData;
-use \Invoicebox\V3\Models\Customer;
-use \Invoicebox\V3\Models\CartItem;
+use Invoicebox\V3\Models\Customer;
+use Invoicebox\V3\Models\CartItem;
 use App\Services\InvioceboxApi\Entities\Order;
-use \Invoicebox\Contracts\Models\OrderResponseInterface;
+use Invoicebox\Contracts\Models\OrderResponseInterface;
 
 class OrderService
 {
     public function __construct(
         protected readonly Invoicebox $invoicebox,
-    )
-    {
+    ) {
     }
 
     public function get(string $id): OrderResponseInterface
@@ -42,7 +41,7 @@ class OrderService
             $orderData->setTotalAmount($order->airportOrder->total);
             $orderData->setTotalVatAmount($order->vatAmount);
 
-            if(!empty($order->orderContainerId)){
+            if (!empty($order->orderContainerId)) {
                 $orderData->setParentId($order->orderContainerId);
             }
 
@@ -54,10 +53,9 @@ class OrderService
             ]);
 
             return $this->invoicebox->Order()->createOrder($orderData);
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             throw new Exception($exception->getMessage(), $exception->getCode());
         }
-
     }
 
     /**
@@ -81,7 +79,7 @@ class OrderService
             $basketItem->setPaymentType($order->paymentType); // full_prepayment, prepayment, advance, full_payment
 
             return $basketItem;
-        }catch (Exception $exception){
+        } catch (Exception $exception) {
             throw new Exception($exception->getMessage(), $exception->getCode());
         }
     }
@@ -101,8 +99,7 @@ class OrderService
             $customerItem->setType($order->customer->type);
 
             return $customerItem;
-
-        }catch (Exception $exception){
+        } catch (Exception $exception) {
             throw new Exception($exception->getMessage(), $exception->getCode());
         }
     }

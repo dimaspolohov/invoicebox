@@ -11,7 +11,6 @@ class Customer
         public ?string $inn = '',
         public ?string $address = '',
         public string $type = 'legal',
-    )
-    {
+    ) {
     }
 }

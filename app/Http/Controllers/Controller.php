@@ -11,13 +11,13 @@ use Illuminate\Contracts\Routing\ResponseFactory;
 
 class Controller extends BaseController
 {
-    use AuthorizesRequests, ValidatesRequests;
+    use AuthorizesRequests;
+    use ValidatesRequests;
 
     protected function item(
         object|array $item,
         callable|string|object $transformer,
-    ): Response|JsonResponse
-    {
+    ): Response|JsonResponse {
         $transformer = new $transformer();
 
         return $this->response($transformer->transform($item));
@@ -26,13 +26,11 @@ class Controller extends BaseController
     protected function collection(
         object $items,
         callable|string|object $transformer,
-    ): Response|JsonResponse
-    {
+    ): Response|JsonResponse {
         $transformer = new $transformer();
 
         $response = ['data' => []];
-        foreach ($items as $item)
-        {
+        foreach ($items as $item) {
             $response['data'][] = $transformer->transform($item);
         }
 
@@ -43,8 +41,7 @@ class Controller extends BaseController
     {
         $response = app(ResponseFactory::class)->json($data);
 
-        if ($data === null)
-        {
+        if ($data === null) {
             $response = $response->setContent(null);
         }
 

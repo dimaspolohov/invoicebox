@@ -12,7 +12,7 @@ class InvoiceboxServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->bind(Invoicebox::class, function(){
+        $this->app->bind(Invoicebox::class, function () {
             $version = config('app.invoicebox.api_version');
 
             $config = [

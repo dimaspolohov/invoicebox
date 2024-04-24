@@ -9,8 +9,7 @@ class Flight
         public string $type,
         public string $date,
         public string $cityCode,
-    )
-    {
+    ) {
     }
 
     public function toArray(): array

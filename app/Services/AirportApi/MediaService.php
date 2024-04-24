@@ -12,7 +12,8 @@ use App\Services\AirportApi\Traits\HasFilter;
 
 class MediaService extends ApiService
 {
-    use HasPagination, HasFilter;
+    use HasPagination;
+    use HasFilter;
 
     protected string $fileBaseUrl;
 
@@ -25,23 +26,21 @@ class MediaService extends ApiService
     public function getAll(string $code): ?array
     {
         $response = Http::withHeaders($this->getHeaders())
-                    ->get($this->baseUrl .'/'. $code . '/medias' . $this->prepareQueryString($this->getQueryParameters()));
+                    ->get($this->baseUrl . '/' . $code . '/medias' . $this->prepareQueryString($this->getQueryParameters()));
 
-        if($response->status() >= 400 || !$response->json('data'))
-        {
+        if ($response->status() >= 400 || !$response->json('data')) {
             return null;
         }
 
         $medias = [];
 
-        foreach($response['data'] as $m)
-        {
+        foreach ($response['data'] as $m) {
             $medias[] = new Media(
                 id: $m['id'],
                 name: $m['name'],
                 fileId: $m['fileId'],
                 index: $m['index'],
-                path: $this->fileBaseUrl.'/'.$m['fileId'],
+                path: $this->fileBaseUrl . '/' . $m['fileId'],
                 description: $m['description'],
             );
         }

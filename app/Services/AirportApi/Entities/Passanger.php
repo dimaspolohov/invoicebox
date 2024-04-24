@@ -6,8 +6,7 @@ class Passanger
 {
     public function __construct(
         public string $fullName,
-    )
-    {
+    ) {
     }
 
     public function getName()

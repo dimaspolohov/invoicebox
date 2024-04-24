@@ -3,7 +3,7 @@
 namespace App\Services\InvioceboxApi\Entities;
 
 use DateTime;
-use \App\Services\AirportApi\Entities\Order as AirportOrder;
+use App\Services\AirportApi\Entities\Order as AirportOrder;
 
 class Order
 {
@@ -26,8 +26,7 @@ class Order
         public ?string $measure = '',
         public ?int $measureCode = 796,
         public ?string $orderContainerId = '',
-    )
-    {
+    ) {
     }
 
     /**

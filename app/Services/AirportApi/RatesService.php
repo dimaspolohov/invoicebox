@@ -13,7 +13,8 @@ use App\Services\AirportApi\Traits\HasFilter;
 
 class RatesService extends ApiService
 {
-    use HasPagination, HasFilter;
+    use HasPagination;
+    use HasFilter;
 
     protected string $fileBaseUrl;
 
@@ -26,18 +27,16 @@ class RatesService extends ApiService
     public function getAll(string $code): ?array
     {
         $response = Http::withHeaders($this->getHeaders())
-                    ->get($this->baseUrl .'/'. $code . '/rates' . $this->prepareQueryString($this->getQueryParameters()));
+                    ->get($this->baseUrl . '/' . $code . '/rates' . $this->prepareQueryString($this->getQueryParameters()));
 
 
-        if($response->status() >= 400 || !$response->json('data'))
-        {
+        if ($response->status() >= 400 || !$response->json('data')) {
             return null;
         }
 
         $rates = [];
 
-        foreach($response['data'] as $m)
-        {
+        foreach ($response['data'] as $m) {
             $rates[] = new Rate(
                 id: $m['id'],
                 code: $m['code'],

@@ -17,7 +17,9 @@ use Illuminate\Support\Facades\Http;
 
 class OrderService extends ApiService
 {
-    use HasRate, HasPay, BuildingError;
+    use HasRate;
+    use HasPay;
+    use BuildingError;
 
     protected OrderRequest $orderRequest;
 
@@ -31,14 +33,13 @@ class OrderService extends ApiService
         $response = Http::withHeaders($this->getHeaders())
                         ->get($this->baseUrl . '/' . $code);
 
-        if($response->status() >= 400)
-        {
-            if(!empty($response->json()['errors'])){
-                foreach ($response->json()['errors'] as $key => $error){
+        if ($response->status() >= 400) {
+            if (!empty($response->json()['errors'])) {
+                foreach ($response->json()['errors'] as $key => $error) {
                     $this->addError($key, $error[0]);
                 }
                 throw new Exception($this->getErrors());
-            }else{
+            } else {
                 throw new Exception('Error order creation');
             }
         }
@@ -54,14 +55,13 @@ class OrderService extends ApiService
         $response = Http::withHeaders($this->getHeaders())
                     ->post($this->baseUrl . $this->prepareQueryString($this->getQueryParameters()), $this->orderRequest->toArray());
 
-        if($response->status() >= 400)
-        {
-            if(!empty($response->json()['errors'])){
-                foreach ($response->json()['errors'] as $key => $error){
+        if ($response->status() >= 400) {
+            if (!empty($response->json()['errors'])) {
+                foreach ($response->json()['errors'] as $key => $error) {
                     $this->addError($key, $error[0]);
                 }
                 throw new Exception($this->getErrors());
-            }else{
+            } else {
                 throw new Exception('Error order creation');
             }
         }
@@ -72,16 +72,15 @@ class OrderService extends ApiService
     public function pay(int $id): Order
     {
         $response = Http::withHeaders($this->getHeaders())
-            ->patch($this->baseUrl. '/' . $id . '/pay', $this->getPaymentOptions());
+            ->patch($this->baseUrl . '/' . $id . '/pay', $this->getPaymentOptions());
 
-        if($response->status() >= 400)
-        {
-            if(!empty($response->json()['errors'])){
-                foreach ($response->json()['errors'] as $key => $error){
+        if ($response->status() >= 400) {
+            if (!empty($response->json()['errors'])) {
+                foreach ($response->json()['errors'] as $key => $error) {
                     $this->addError($key, $error[0]);
                 }
                 throw new Exception($this->getErrors());
-            }else{
+            } else {
                 throw new Exception('Error order creation');
             }
         }

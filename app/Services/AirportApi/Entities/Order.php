@@ -10,7 +10,6 @@ class Order
         public string $status,
         public Resource $resource,
         public ?int $id,
-    )
-    {
+    ) {
     }
 }

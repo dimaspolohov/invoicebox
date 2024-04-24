@@ -10,7 +10,8 @@ use App\Services\AirportApi\Traits\HasFilter;
 
 class OrganizationService extends ApiService
 {
-    use HasPagination, HasFilter;
+    use HasPagination;
+    use HasFilter;
 
     protected CityService $cityService;
 
@@ -25,9 +26,8 @@ class OrganizationService extends ApiService
     {
         $response = Http::withHeaders($this->getHeaders())
                     ->get($this->baseUrl . '/' . $code);
-        
-        if($response->status() >= 400)
-        {
+
+        if ($response->status() >= 400) {
             return null;
         }
 
@@ -45,15 +45,13 @@ class OrganizationService extends ApiService
         $response = Http::withHeaders($this->getHeaders())
                     ->get($this->baseUrl . $this->prepareQueryString($this->getQueryParameters()));
 
-        if($response->status() >= 400 || !$response->json('data'))
-        {
+        if ($response->status() >= 400 || !$response->json('data')) {
             return null;
         }
 
         $organizations = [];
 
-        foreach($response['data'] as $o)
-        {
+        foreach ($response['data'] as $o) {
             $organizations[] = new Organization(
                 id: $o['id'],
                 code: $o['code'],

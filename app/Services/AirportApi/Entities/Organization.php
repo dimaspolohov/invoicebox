@@ -10,7 +10,6 @@ class Organization
         public ?string $name = null,
         public ?string $type = null,
         public ?City $city = null,
-    )
-    {
+    ) {
     }
 }

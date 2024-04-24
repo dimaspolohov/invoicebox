@@ -22,27 +22,23 @@ Route::get('/', [WidgetController::class, 'index'])->name('home');
 
 Route::prefix('success')
      ->controller(SuccessController::class)
-     ->group(function()
-     {
+     ->group(function () {
          Route::get('{orderId}/confirm', 'index')->name('order.confirm');
          Route::get('{orderId}', 'show')->name('order.show');
      });
 
 Route::prefix('organization')
     ->controller(OrganizationController::class)
-    ->group(function()
-    {
+    ->group(function () {
         Route::get('', 'index');
         Route::get('{code}', 'show');
     });
 
-Route::controller(ResourceController::class)->prefix('resource')->group(function()
-{
+Route::controller(ResourceController::class)->prefix('resource')->group(function () {
     Route::get('', 'index')->name('search');
     Route::get('{code}', 'show')->name('view');
 });
 
-Route::controller(OrderController::class)->prefix('order')->group(function()
-{
+Route::controller(OrderController::class)->prefix('order')->group(function () {
     Route::post('', 'create');
 });

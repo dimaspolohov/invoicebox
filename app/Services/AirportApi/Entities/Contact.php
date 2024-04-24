@@ -8,7 +8,6 @@ class Contact
         public string $name,
         public string $phone,
         public string $email,
-    )
-    {
+    ) {
     }
 }

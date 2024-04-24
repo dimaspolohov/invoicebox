@@ -16,7 +16,6 @@ class AdditionalService
         public ?string $unit = null,
         public ?string $description = null,
         public ?array $fields = null,
-    )
-    {
+    ) {
     }
 }

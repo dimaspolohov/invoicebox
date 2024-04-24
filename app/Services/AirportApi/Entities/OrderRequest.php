@@ -14,8 +14,7 @@ class OrderRequest
         public Flight $flight,
         public Passanger $passanger,
         public Contact $contact,
-    )
-    {
+    ) {
     }
 
     public function toArray(): array

@@ -19,7 +19,6 @@ class Rate
         public string $validTillTime,
         public array $validDays,
         public array $costs,
-    )
-    {
+    ) {
     }
 }
