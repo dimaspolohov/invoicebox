@@ -202,5 +202,13 @@ return [
         'token' => env('INVOICEBOX_TOKEN'),
         'key' => env('INVOICEBOX_KEY'),
         'sub_version' => env('INVOICEBOX_API_SUBVERSION'),
+        'currency' => env('INVOICEBOX_CURRENCY'),
+        'language' => env('INVOICEBOX_LANGUAGE'),
+        'order_type' => env('INVOICEBOX_ORDER_TYPE'),
+        'payment_type' => env('INVOICEBOX_PAYMENT_TYPE'),
+        'expiration_increment' => env('INVOICEBOX_EXPIRATION_INCREMENT'),
+        'measure' => env('INVOICEBOX_MEASURE'),
+        'measure_code' => env('INVOICEBOX_MEASURE_CODE'),
+        'vat_code' => env('INVOICEBOX_VAT_CODE'),
     ],
 ];

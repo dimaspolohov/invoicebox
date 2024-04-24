@@ -34,16 +34,16 @@ class OrderController extends Controller
                 $IBOrder = $this->IBOrderService->create(new IBOrder(
                     merchantId: config('app.invoicebox.shop_id'),
                     airportOrder: $order,
-                    currency: 'RUB',
-                    language: 'ru',
+                    currency: config('app.invoicebox.currency'),
+                    language: config('app.invoicebox.language'),
                     description: 'Оплата бизнес-зала по заказу №'.$order->id,
-                    type: 'commodity',
-                    paymentType: 'full_prepayment',
+                    type: config('app.invoicebox.order_type'),
+                    paymentType: config('app.invoicebox.payment_type'),
                     successUrl: route('order.show', ['orderId' => $order->id]),
                     notificationUrl: route('order.confirm', ['orderId' => $order->id]),
                     returnUrl: route('home'),
                     failUrl: route('order.show', ['orderId' => $order->id]),
-                    expirationIncrement: '+1 week',
+                    expirationIncrement: config('app.invoicebox.expiration_increment'),
                     customer: new Customer(
                         name: $request->contactName,
                         phone: $request->contactPhone,
@@ -51,9 +51,9 @@ class OrderController extends Controller
                         type: 'private' // legal - юр. лицо / private - частное лицо
                     ),
                     vatAmount: 0,
-                    vatCode: 'VATNONE',
-                    measure: 'шт.',
-                    measureCode: 796,
+                    vatCode: config('app.invoicebox.vat_code'),
+                    measure: config('app.invoicebox.measure'),
+                    measureCode: config('app.invoicebox.measure_code'),
                     orderContainerId: $request->orderContainerId,
                 ));
             }catch (Exception $exception){
