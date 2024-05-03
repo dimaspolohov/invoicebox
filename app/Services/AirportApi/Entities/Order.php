@@ -12,4 +12,12 @@ class Order
         public ?int $id,
     ) {
     }
+
+    public function isPayed(): bool
+    {
+        if ($this->status == 'Paid') {
+            return true;
+        }
+        return false;
+    }
 }

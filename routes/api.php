@@ -23,7 +23,7 @@ Route::get('/', [WidgetController::class, 'index'])->name('home');
 Route::prefix('success')
      ->controller(SuccessController::class)
      ->group(function () {
-         Route::get('{orderId}/confirm', 'index')->name('order.confirm');
+         Route::post('{orderId}/confirm', 'index')->name('order.confirm');
          Route::get('{orderId}', 'show')->name('order.show');
      });
 

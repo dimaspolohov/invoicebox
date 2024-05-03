@@ -185,7 +185,7 @@ return [
     'aliases' => Facade::defaultAliases()->merge([
         // 'Example' => App\Facades\Example::class,
     ])->toArray(),
-    
+
     'airports_api' => [
         'base_url' => env('AIRPORTS_API_BASE_URL'),
         'auth_base_url' => env('AIRPORTS_API_AUTH_BASE_URL'),
@@ -194,6 +194,7 @@ return [
         'contract' => env('AIRPORTS_API_CONTRACT'),
         'scope' => env('AIRPORTS_API_SCOPE', 'ResourceServerApi'),
         'grand_type' => env('AIRPORTS_API_GRAND_TYPE', 'client_credentials'),
+        'order_type' => env('AIRPORTS_API_ORDER_TYPE', 'Standard'),
     ],
 
     'invoicebox' => [

@@ -8,6 +8,7 @@ use App\Http\Requests\OrderNotificationRequest;
 use App\Services\InvioceboxApi\OrderService as IBOrderService;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 
 class SuccessController extends Controller
@@ -21,7 +22,7 @@ class SuccessController extends Controller
     /**
      * @throws Exception
      */
-    public function index(string $orderId, OrderNotificationRequest $request): void
+    public function index(string $orderId, OrderNotificationRequest $request): JsonResponse
     {
         Log::debug('Isset order notification: ' . print_r($request, true));
         try {
@@ -38,6 +39,10 @@ class SuccessController extends Controller
         } catch (Exception $exception) {
             Log::debug($exception->getMessage());
         }
+
+        return response()->json([
+            'success' => true
+        ]);
     }
 
     /**
@@ -46,6 +51,10 @@ class SuccessController extends Controller
     public function show(string $orderId): Factory|View
     {
         $order = $this->orderService->getOne($orderId);
-        return view('success', compact('order'));
+        if ($order->isPayed()) {
+            return view('success', compact('order'));
+        } else {
+            return view('fail', compact('order'));
+        }
     }
 }

@@ -53,7 +53,10 @@ class OrderService extends ApiService
     public function create(): Order
     {
         $response = Http::withHeaders($this->getHeaders())
-                    ->post($this->baseUrl . $this->prepareQueryString($this->getQueryParameters()), $this->orderRequest->toArray());
+                    ->post(
+                        $this->baseUrl . $this->prepareQueryString($this->getQueryParameters()),
+                        $this->orderRequest->toArray()
+                    );
 
         if ($response->status() >= 400) {
             if (!empty($response->json()['errors'])) {
@@ -114,7 +117,7 @@ class OrderService extends ApiService
         $this->orderRequest = new OrderRequest(
             contractId: config('app.airports_api.contract'),
             resourceId: $request->resourceID,
-            type: 'Standard',
+            type: config('app.airports_api.order_type'),
             flight: new Flight( // If resource in departure - send arrival airport and contrary.
                 number: $request->flightNumber,
                 type: $request->resourceAirport == $request->departureAirport ? 'Arrival' : 'Departure',

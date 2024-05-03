@@ -19,7 +19,7 @@ class OrderRequest
 
     public function toArray(): array
     {
-        return [ // may be use transformer?
+        return [
             'contract' => [
                 'id' => $this->contractId
             ],

@@ -17,7 +17,7 @@ formBox.style.display = 'none';
 
 let debug = false;
 if (import.meta.env.VITE_DEBUG === 'true') {
-    debug = true;
+    debug = false;
 }
 
 if (debug) {
@@ -95,7 +95,9 @@ function search(searchArray)
         resizeWindow();
         hideSpinner();
     }, (error) => {
-        invoiceboxMinapp.disconnect();
+        hideSpinner();
+        invoiceboxMinapp.onError(error.response.data.message);
+        //invoiceboxMinapp.disconnect();
     });
 }
 
@@ -140,7 +142,9 @@ async function getInfo(code, resourceID, resourceAirportCode)
         }, 700);
 
     }, (error) => {
-        invoiceboxMinapp.disconnect();
+        hideSpinner();
+        invoiceboxMinapp.onError(error.response.data.message);
+        //invoiceboxMinapp.disconnect();
     });
 }
 
@@ -183,7 +187,8 @@ async function getOrderData(resourceID, resourceAirportCode)
         return data;
     } else {
         const initialData = await invoiceboxMinapp.getInitialData();
-        const underData = await invoiceboxMinapp.getMetaDataValues(["underName", "arrivalAirport", "departureAirport"]);
+        const underData = await invoiceboxMinapp.getMetaDataValues(["underName"]);
+        const airportData =  await invoiceboxMinapp.getMetaDataValues(["arrivalAirport", "departureAirport"]);
         const flightData = await invoiceboxMinapp.getMetaDataValues(["flightNumber", "departureTime", "arrivalTime"]);
 
         let data = {
@@ -201,17 +206,19 @@ async function getOrderData(resourceID, resourceAirportCode)
             arrivalTime: '',
         };
 
-        underData.forEach((element, index) => {
-            if (element['@type'] === 'Person') {
-                data.underName = element.name;
-            }
-
-            if (element['@type'] === 'Airport' && index === 1) {
+        airportData.forEach((element, index) => {
+            if (element['@type'] === 'Airport' && index === 0) {
                 data.arrivalAirport = element.iataCode;
             }
 
-            if (element['@type'] === 'Airport' && index === 2) {
+            if (element['@type'] === 'Airport' && index === 1) {
                 data.departureAirport = element.iataCode;
+            }
+        });
+
+        underData.forEach((element, index) => {
+            if (element['@type'] === 'Person') {
+                data.underName = element.name;
             }
         });
 
