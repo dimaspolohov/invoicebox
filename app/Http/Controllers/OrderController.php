@@ -8,6 +8,8 @@ use App\Services\AirportApi\OrderService;
 use App\Services\InvioceboxApi\Entities\Customer;
 use App\Services\InvioceboxApi\Entities\Order as IBOrder;
 use App\Services\InvioceboxApi\OrderService as IBOrderService;
+use Illuminate\Http\JsonResponse;
+use Invoicebox\Contracts\Models\OrderResponseInterface;
 
 class OrderController extends Controller
 {
@@ -20,7 +22,7 @@ class OrderController extends Controller
     /**
      * @throws Exception
      */
-    public function create(OrderCreateRequest $request)
+    public function create(OrderCreateRequest $request): JsonResponse
     {
         try {
             $order = $this->orderService->buildOrderRequest($request)->create();
@@ -55,6 +57,10 @@ class OrderController extends Controller
                     measureCode: config('app.invoicebox.measure_code'),
                     orderContainerId: $request->orderContainerId,
                 ));
+
+                return response()->json([
+                    'url' => $IBOrder->getPaymentLink()
+                ]);
             } catch (Exception $exception) {
                 throw new Exception(
                     'Ошибка создания заказа в Инвойсбокс: ' .
@@ -62,6 +68,8 @@ class OrderController extends Controller
                     $exception->getCode()
                 );
             }
+        } else {
+            throw new Exception('Заказ в AllAirports не имеет ID');
         }
     }
 }

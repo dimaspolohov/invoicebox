@@ -25,7 +25,7 @@ class OrderService
     /**
      * @throws Exception
      */
-    public function create(Order $order)
+    public function create(Order $order): array|OrderResponseInterface
     {
         $orderData = new OrderData();
 
@@ -46,7 +46,7 @@ class OrderService
             }
 
             $orderData->setUrls([
-                "notificationUrl" => $order->returnUrl,
+                "notificationUrl" => $order->notificationUrl,
                 "successUrl" => $order->successUrl,
                 "failUrl" => $order->failUrl,
                 "returnUrl" => $order->returnUrl,

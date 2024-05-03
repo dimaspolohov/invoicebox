@@ -118,8 +118,10 @@ class OrderService extends ApiService
             flight: new Flight( // If resource in departure - send arrival airport and contrary.
                 number: $request->flightNumber,
                 type: $request->resourceAirport == $request->departureAirport ? 'Arrival' : 'Departure',
-                date: $request->resourceAirport == $request->departureAirport ? $request->arrivalTime : $request->departureTime,
-                cityCode: $request->resourceAirport == $request->departureAirport ? $request->arrivalAirport : $request->departureAirport,
+                date: $request->resourceAirport == $request->departureAirport ?
+                    $request->arrivalTime : $request->departureTime,
+                cityCode: $request->resourceAirport == $request->departureAirport ?
+                    $request->arrivalAirport : $request->departureAirport,
             ),
             passanger: new Passanger(
                 fullName: $request->underName
