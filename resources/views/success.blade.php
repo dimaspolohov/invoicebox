@@ -18,6 +18,9 @@
                 <p class="lounge-success__notification-title">Приглашения оформляются</p>
             </div>
         </div>
-        <button class="btn btn--yellow lounge-success__button">Скачать приглашение</button>
+        <form method="get" action="{{route('order.get', ['orderId' => $order->id])}}">
+            <button class="btn btn--yellow lounge-success__button" type="submit">Скачать приглашение</button>
+        </form>
+
     </div>
 @endsection

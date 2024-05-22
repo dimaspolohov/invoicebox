@@ -13,7 +13,9 @@ use App\Services\AirportApi\Entities\Order;
 use App\Services\AirportApi\Entities\Resource;
 use App\Services\AirportApi\Traits\HasRate;
 use App\Services\AirportApi\Traits\HasPay;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class OrderService extends ApiService
 {
@@ -28,23 +30,35 @@ class OrderService extends ApiService
         $this->baseUrl = config('app.airports_api.base_url') . 'orders';
     }
 
+    /**
+     * @throws Exception
+     */
     public function getOne(string $code): Order
     {
         $response = Http::withHeaders($this->getHeaders())
                         ->get($this->baseUrl . '/' . $code);
 
         if ($response->status() >= 400) {
-            if (!empty($response->json()['errors'])) {
-                foreach ($response->json()['errors'] as $key => $error) {
-                    $this->addError($key, $error[0]);
-                }
-                throw new Exception($this->getErrors());
-            } else {
-                throw new Exception('Error order creation');
-            }
+            throw $this->errorsHandler($response, 'Error order getting');
         }
 
         return $this->buildOrderResponse($response->json());
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function getVoucher(string $code): BinaryFileResponse
+    {
+        $tempName = tempnam(sys_get_temp_dir(), 'voucher') . '.pdf';
+        $response = Http::withHeaders($this->getHeaders())
+                        ->sink($tempName)
+                        ->get($this->baseUrl . '/' . $code . '/' . 'voucher');
+
+        if ($response->status() >= 400) {
+            throw $this->errorsHandler($response, 'Error voucher getting');
+        }
+        return response()->download($tempName, 'voucher.pdf');
     }
 
     /**
@@ -59,33 +73,23 @@ class OrderService extends ApiService
                     );
 
         if ($response->status() >= 400) {
-            if (!empty($response->json()['errors'])) {
-                foreach ($response->json()['errors'] as $key => $error) {
-                    $this->addError($key, $error[0]);
-                }
-                throw new Exception($this->getErrors());
-            } else {
-                throw new Exception('Error order creation');
-            }
+            throw $this->errorsHandler($response, 'Error order creation');
         }
 
         return $this->buildOrderResponse($response->json());
     }
 
+    /**
+     * @throws Exception
+     */
     public function pay(int $id): Order
     {
         $response = Http::withHeaders($this->getHeaders())
             ->patch($this->baseUrl . '/' . $id . '/pay', $this->getPaymentOptions());
+        Log::debug('Order creation response: ' . print_r($response->json(), true));
 
         if ($response->status() >= 400) {
-            if (!empty($response->json()['errors'])) {
-                foreach ($response->json()['errors'] as $key => $error) {
-                    $this->addError($key, $error[0]);
-                }
-                throw new Exception($this->getErrors());
-            } else {
-                throw new Exception('Error order creation');
-            }
+            throw $this->errorsHandler($response, 'Error order paying');
         }
 
         return $this->buildOrderResponse($response->json());

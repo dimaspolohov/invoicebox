@@ -16,10 +16,6 @@ class OrderNotificationRequest extends FormRequest
         return [
             'id' => 'string',
             'status' => 'string',
-            'merchantId' => 'string',
-            'merchantOrderId' => 'string',
-            'merchantOrderIdVisible' => 'nullable|string',
-            'amount' => 'nullable|string',
         ];
     }
 }

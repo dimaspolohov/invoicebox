@@ -15,7 +15,7 @@ class Order
 
     public function isPayed(): bool
     {
-        if ($this->status == 'Paid') {
+        if ($this->status == 'Paid' || $this->status == 'Confirmed') {
             return true;
         }
         return false;
