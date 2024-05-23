@@ -11,8 +11,10 @@ window.createOrder = createOrder;
 invoiceboxMinapp.connect();
 
 let list = document.getElementById('lounge-list');
+let title = document.getElementById('lounge-title');
 let formBox = document.getElementById('lounge-search');
 list.style.display = 'none';
+title.style.display = 'none';
 formBox.style.display = 'none';
 
 let debug = false;
@@ -96,6 +98,7 @@ function search(searchArray)
         //Save the response in the messages array to display on the chat view
         list.innerHTML = response.data;
         list.style.display = 'block';
+        title.style.display = 'block';
         resizeWindow();
         hideSpinner();
     }, (error) => {
@@ -140,8 +143,7 @@ async function getInfo(code, resourceID, resourceAirportCode)
             });
         });
 
-        setTimeout(function tick()
-        {
+        setTimeout(function () {
             resizeWindow();
         }, 700);
 
@@ -156,7 +158,7 @@ function backToList()
 {
     document.querySelector('.lounge-list').style.display = 'block';
     document.querySelector('.lounge-single').remove();
-    resizeWindow();
+    resizeWindow(document.querySelector('.lounge-list').scrollHeight);
 }
 
 function showSpinner()
@@ -271,20 +273,29 @@ function orderRequest(data)
         hideSpinner();
         let errorBox = '<span class = "resource-error">' + error.response.data.message + '</span>';
         document.querySelector('.lounge-submit_buttons').insertAdjacentHTML('beforebegin', errorBox);
+        resizeWindow();
     });
 }
 
-function resizeWindow()
+function resizeWindow(height = false)
 {
-    var body = document.body,
-        html = document.documentElement;
+    setTimeout(function () {
+        if (!height) {
+            var body = document.body,
+                html = document.documentElement;
 
-    var height = Math.max(
-        body.scrollHeight,
-        body.offsetHeight,
-        html.clientHeight,
-        html.scrollHeight,
-        html.offsetHeight
-    );
-    invoiceboxMinapp.onHeightChange(height);
+            var height_my = Math.max(
+                body.scrollHeight,
+                body.offsetHeight,
+                html.clientHeight,
+                html.scrollHeight,
+                html.offsetHeight
+            );
+            invoiceboxMinapp.onHeightChange(height_my);
+        } else {
+            invoiceboxMinapp.onHeightChange(height);
+        }
+
+
+    }, 20);
 }

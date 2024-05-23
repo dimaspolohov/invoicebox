@@ -6,7 +6,7 @@
 		</div>
 	</div>
 	<div class="lounge-list">
-		<p class="lounge-list__title text-muted">Закуски и напитки, удобные кресла и Wi-Fi — чтобы отдохнуть или поработать!</p>
+		<p class="lounge-list__title text-muted" id="lounge-title">Закуски и напитки, удобные кресла и Wi-Fi — чтобы отдохнуть или поработать!</p>
 		<div class="lounge-search" id="lounge-search">
 			<form role="form" method="post" id="lounge-search-form">
 				<input type="text" name="airport" id="search-field" placeholder="Название города или аэропорта">

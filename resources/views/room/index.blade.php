@@ -45,7 +45,7 @@
     <div class="lounge-price__item">
         <div class="lounge-single__price">
             <span class="lounge-single__price-text">{{$order->contactName}}</span>
-            <span class="lounge-single__price-number">{{$order->total}} ₽</span>
+            <span class="lounge-single__price-number">{{round($order->total, 2)}} ₽</span>
         </div>
         <div class="lounge-submit_buttons">
             <button class="btn btn--yellow lounge-single__submit back-button" onclick="backToList()">Вернуться к списку залов</button>
