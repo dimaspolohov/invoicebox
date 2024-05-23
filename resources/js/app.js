@@ -156,6 +156,7 @@ function backToList()
 {
     document.querySelector('.lounge-list').style.display = 'block';
     document.querySelector('.lounge-single').remove();
+    resizeWindow();
 }
 
 function showSpinner()
