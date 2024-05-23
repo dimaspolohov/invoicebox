@@ -17,8 +17,10 @@ formBox.style.display = 'none';
 
 let debug = false;
 if (import.meta.env.VITE_DEBUG === 'true') {
-    debug = true;
+    debug = false;
 }
+
+console.log(invoiceboxMinapp);
 
 if (debug) {
     var initial_data, metaData;
@@ -66,6 +68,8 @@ invoiceboxMinapp.getInitialData().then((initialData) => {
 
 function process_connection(initial_data, searchArray = [])
 {
+    console.log(initial_data);
+    console.log(searchArray);
     if (initial_data.minappType === 'suborder') {
         search(searchArray);
     } else if (initial_data.minappType === 'order') {
