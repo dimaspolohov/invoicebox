@@ -34,7 +34,7 @@ class ResourceController extends Controller
 
         if (isset($request->pattern) && is_array($request->pattern)) {
             foreach ($request->pattern as $pattern) {
-                $this->resourceService->addParam('pattern', $pattern);
+                $this->resourceService->addParam('byCode', $pattern);
                 $resourcesNew = $this->resourceService->getAll();
                 if (!is_null($resourcesNew)) {
                     $resources = array_merge($resources, $resourcesNew);
