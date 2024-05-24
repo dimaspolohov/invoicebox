@@ -2,14 +2,14 @@ import './bootstrap';
 
 import { invoiceboxMinapp } from '@invoicebox/minapp-sdk';
 import axios from 'axios';
-import React, { FC } from 'react';
+import React from 'react';
 import ReactDOM from 'react-dom';
-import { Skeleton } from '@invoicebox/ui';
 import owlCarousel from 'owl.carousel';
+import SkeletonLoader from "../components/SkeletonLoader.jsx";
 
 ReactDOM.render(
-    React.createElement(Skeleton, null, null),
-    document.getElementById('root')
+    React.createElement(SkeletonLoader, null, null),
+    document.getElementById('loader')
 );
 
 window.getInfo = getInfo;
@@ -25,7 +25,7 @@ list.style.display = 'none';
 title.style.display = 'none';
 formBox.style.display = 'none';
 
-let debug = false;
+let debug = true;
 if (import.meta.env.VITE_DEBUG === 'true') {
     debug = true;
 }

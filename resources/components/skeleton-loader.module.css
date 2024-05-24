@@ -1,0 +1,12 @@
+.loader {
+    -webkit-border-radius: 16px;
+    -moz-border-radius: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 65px;
+    width: 100%;
+}
+
+.loader:not(:first-child) {
+    margin-top: 16px;
+}

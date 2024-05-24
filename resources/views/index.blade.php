@@ -1,11 +1,11 @@
 @extends('base')
 @section('content')
 	<div class="loading hidden">
-		<div class='uil-ring-css' style='transform:scale(0.79);'>
-			<div></div>
-		</div>
+        <div id="loader"></div>
+{{--		<div class='uil-ring-css' style='transform:scale(0.79);'>--}}
+{{--			<div></div>--}}
+{{--		</div>--}}
 	</div>
-	<div id="root"></div>
 	<div class="lounge-list">
 		<p class="lounge-list__title text-muted" id="lounge-title">Закуски и напитки, удобные кресла и Wi-Fi — чтобы отдохнуть или поработать!</p>
 		<div class="lounge-search" id="lounge-search">
