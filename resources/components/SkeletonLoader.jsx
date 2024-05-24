@@ -4,11 +4,11 @@ import {Skeleton} from "@invoicebox/ui";
 import styles from './skeleton-loader.module.css';
 
 const SkeletonLoader = () => {
-    return Array.from({length: 4}, (_, i) => (
+    return (
         <div className={styles.loader}>
-            <Skeleton key={i} />
+            <Skeleton />
         </div>
-    ));
+    );
 };
 
 export default SkeletonLoader;
