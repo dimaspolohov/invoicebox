@@ -12,6 +12,8 @@
     },
     "dependencies": {
         "@invoicebox/minapp-sdk": "^4.0.0-alpha.17",
-        "owl.carousel": "^2.3.4"
+        "@invoicebox/ui": "^0.1.0-alpha.91",
+        "owl.carousel": "^2.3.4",
+        "react-dom": "^18.3.1"
     }
 }

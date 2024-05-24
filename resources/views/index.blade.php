@@ -5,6 +5,7 @@
 			<div></div>
 		</div>
 	</div>
+	<div id="root"></div>
 	<div class="lounge-list">
 		<p class="lounge-list__title text-muted" id="lounge-title">Закуски и напитки, удобные кресла и Wi-Fi — чтобы отдохнуть или поработать!</p>
 		<div class="lounge-search" id="lounge-search">

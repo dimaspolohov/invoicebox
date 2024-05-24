@@ -2,7 +2,15 @@ import './bootstrap';
 
 import { invoiceboxMinapp } from '@invoicebox/minapp-sdk';
 import axios from 'axios';
+import React, { FC } from 'react';
+import ReactDOM from 'react-dom';
+import { Skeleton } from '@invoicebox/ui';
 import owlCarousel from 'owl.carousel';
+
+ReactDOM.render(
+    React.createElement(Skeleton, null, null),
+    document.getElementById('root')
+);
 
 window.getInfo = getInfo;
 window.backToList = backToList;
@@ -19,7 +27,7 @@ formBox.style.display = 'none';
 
 let debug = false;
 if (import.meta.env.VITE_DEBUG === 'true') {
-    debug = false;
+    debug = true;
 }
 
 console.log(invoiceboxMinapp);
