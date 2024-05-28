@@ -44,7 +44,7 @@
 
     <div class="lounge-price__item">
         <div class="lounge-single__price">
-            <span class="lounge-single__price-text">{{$order->contactName}}</span>
+            <span class="lounge-single__price-text">{{$request->underName}}</span>
             <span class="lounge-single__price-number">{{number_format($order->total, 2, ',', '')}} ₽</span>
         </div>
         <div class="lounge-submit_buttons">

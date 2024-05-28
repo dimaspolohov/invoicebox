@@ -62,7 +62,7 @@ class ResourceController extends Controller
 
         $features = config('features');
 
-        return view('room.index', compact('resource', 'features', 'order'));
+        return view('room.index', compact('resource', 'features', 'order', 'request'));
 
         /*return $this->item(
             $resource,
