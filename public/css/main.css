@@ -680,3 +680,8 @@ div.loading{
 .owl-carousel .owl-item img{
   max-height: 600px;
 }
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

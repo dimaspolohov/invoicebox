@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
         <title>Business lounge</title>
-        <link rel="stylesheet" href="{{ url('/css/base.css') }}">
+        <link rel="stylesheet" href="{{ url('/css/main.css') }}">
         <link rel="stylesheet" href="/css/owl.carousel.min.css">
         <link rel="stylesheet" href="/css/owl.theme.default.css">
     </head>
