@@ -51,7 +51,7 @@
             <span class="resource-error">Данный зал не может быть добавлен в заказ.</span>
         @endif
         <div class="lounge-submit_buttons">
-            <button class="btn btn--yellow lounge-single__submit back-button" onclick="backToList()">Вернуться к списку залов</button>
+            <button class="btn btn--yellow lounge-single__submit back-button" onclick="backToList()">К списку залов</button>
             <button class="btn btn--yellow lounge-single__submit" {{$order->total == 0 ? 'disabled' : ''}} onclick="createOrder('{{$resource->id}}', '{{$resource->airport->code}}')">Добавить в заказ</button>
         </div>
 
