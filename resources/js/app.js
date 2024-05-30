@@ -25,9 +25,9 @@ list.style.display = 'none';
 title.style.display = 'none';
 formBox.style.display = 'none';
 
-let debug = false;
+let debug = true;
 if (import.meta.env.VITE_DEBUG === 'true') {
-    debug = false;
+    debug = true;
 }
 
 console.log(invoiceboxMinapp);
@@ -119,6 +119,7 @@ function search(searchArray)
 
 async function getInfo(code, resourceID, resourceAirportCode)
 {
+    document.querySelector('.lounge-list').style.display = 'none';
     showSpinner();
     const orderData = await getOrderData(resourceID, resourceAirportCode);
 
@@ -126,7 +127,6 @@ async function getInfo(code, resourceID, resourceAirportCode)
         params: orderData
     }).then(response => {
         //Save the response in the messages array to display on the chat view
-        document.querySelector('.lounge-list').style.display = 'none';
         document.body.innerHTML += response.data;
         hideSpinner();
 
