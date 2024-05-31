@@ -184,6 +184,7 @@ async function getInfo(code, resourceID, resourceAirportCode)
                     content.classList.add('collapsed-content');
                     this.textContent = 'Показать полностью';
                 }
+                resizeWindow()
             });
         });
 
