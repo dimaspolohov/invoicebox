@@ -18,7 +18,7 @@
                 @endif
                 @if(!empty($resource->organization->name))
                     <div class="lounge-info__credentials-item">
-                        <img src="images/icons/biz-zone.svg">
+                        <img src="images/icons/company.svg">
                         <span>{{$resource->organization->name}}</span>
                     </div>
                 @endif
@@ -37,9 +37,10 @@
     </div>
 
     @if(!empty($resource->description))
-        <div class="lounge-info__description">
-            <p>{!! $resource->description !!}</p>
+        <div class="lounge-info__description collapsed-content" id="content">
+            {!! $resource->description !!}
         </div>
+        <div class="show-more" id="toggleButton">Показать полностью</div>
     @endif
 
     <div class="lounge-price__item">

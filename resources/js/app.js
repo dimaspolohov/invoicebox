@@ -25,9 +25,9 @@ list.style.display = 'none';
 title.style.display = 'none';
 formBox.style.display = 'none';
 
-let debug = false;
+let debug = true;
 if (import.meta.env.VITE_DEBUG === 'true') {
-    debug = false;
+    debug = true;
 }
 
 console.log(invoiceboxMinapp);
@@ -147,6 +147,42 @@ async function getInfo(code, resourceID, resourceAirportCode)
                     1000:{
                         items:1
                     }
+                }
+            });
+
+            let lsp = document.querySelector('.lounge-single__photo');
+            let lsl = document.querySelector('.lounge-single__list');
+
+            const setListHeight = () => {
+                if (window.innerWidth >= 576 && lsp && lsl) {
+                    let lspHeight = lsp.clientHeight;
+                    console.log('lspHeight', lspHeight);
+                    lsl.style.maxHeight = lspHeight + 'px';
+                } else {
+                    lsl.removeAttribute('style');
+                }
+            }
+
+            setListHeight();
+            window.addEventListener('resize', setListHeight);
+
+            let content = document.getElementById('content');
+            let toggleButton = document.getElementById('toggleButton');
+
+            if (content.scrollHeight <= 117) {
+                toggleButton.style.display = 'none';
+            }
+
+            toggleButton.addEventListener('click', function () {
+                let content = document.getElementById('content');
+                if (content.classList.contains('collapsed-content')) {
+                    content.classList.remove('collapsed-content');
+                    content.classList.add('expanded-content');
+                    this.textContent = 'Свернуть текст';
+                } else {
+                    content.classList.remove('expanded-content');
+                    content.classList.add('collapsed-content');
+                    this.textContent = 'Показать полностью';
                 }
             });
         });
