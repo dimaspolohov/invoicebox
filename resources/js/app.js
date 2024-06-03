@@ -186,7 +186,7 @@ async function getInfo(code, resourceID, resourceAirportCode)
                 }
 
                 setTimeout(() => {
-                    resizeWindow();
+                    resizeWindow(document.querySelector('.lounge-single').clientHeight);
                 }, 500);
             });
         });
