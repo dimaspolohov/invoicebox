@@ -197,6 +197,7 @@ async function getInfo(code, resourceID, resourceAirportCode)
 
     }, (error) => {
         hideSpinner();
+        document.querySelector('.lounge-list').style.display = 'block';
         invoiceboxMinapp.onError(error.response.data.message);
     }).finally(() => {
         resizeWindow(document.querySelector('.lounge-single').clientHeight + 16);
