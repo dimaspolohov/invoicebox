@@ -184,7 +184,10 @@ async function getInfo(code, resourceID, resourceAirportCode)
                     content.classList.add('collapsed-content');
                     this.textContent = 'Показать полностью';
                 }
-                resizeWindow()
+
+                setTimeout(() => {
+                    resizeWindow();
+                }, 200);
             });
         });
 
@@ -196,6 +199,8 @@ async function getInfo(code, resourceID, resourceAirportCode)
         hideSpinner();
         invoiceboxMinapp.onError(error.response.data.message);
         //invoiceboxMinapp.disconnect();
+    }).finally(() => {
+        resizeWindow();
     });
 }
 
