@@ -210,7 +210,7 @@ function backToList()
 {
     document.querySelector('.lounge-list').style.display = 'block';
     document.querySelector('.lounge-single').remove();
-    resizeWindow(document.querySelector('.lounge-list').clientHeight);
+    resizeWindow(document.querySelector('.lounge-list').clientHeight + 16);
 }
 
 function showSpinner()
