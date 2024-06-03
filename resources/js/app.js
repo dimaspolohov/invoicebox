@@ -186,20 +186,20 @@ async function getInfo(code, resourceID, resourceAirportCode)
                 }
 
                 setTimeout(() => {
-                    resizeWindow(document.querySelector('.lounge-single').clientHeight);
+                    resizeWindow(document.querySelector('.lounge-single').clientHeight + 16);
                 }, 500);
             });
         });
 
         setTimeout(function () {
-            resizeWindow();
+            resizeWindow(document.querySelector('.lounge-single').clientHeight + 16);
         }, 700);
 
     }, (error) => {
         hideSpinner();
         invoiceboxMinapp.onError(error.response.data.message);
     }).finally(() => {
-        resizeWindow();
+        resizeWindow(document.querySelector('.lounge-single').clientHeight + 16);
     });
 }
 
