@@ -187,7 +187,7 @@ async function getInfo(code, resourceID, resourceAirportCode)
 
                 setTimeout(() => {
                     resizeWindow();
-                }, 200);
+                }, 500);
             });
         });
 
@@ -198,7 +198,6 @@ async function getInfo(code, resourceID, resourceAirportCode)
     }, (error) => {
         hideSpinner();
         invoiceboxMinapp.onError(error.response.data.message);
-        //invoiceboxMinapp.disconnect();
     }).finally(() => {
         resizeWindow();
     });
