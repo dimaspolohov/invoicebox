@@ -107,7 +107,7 @@ function search(searchArray)
         list.innerHTML = response.data;
         list.style.display = 'block';
         title.style.display = 'block';
-        resizeWindow();
+        // resizeWindow();
         hideSpinner();
     }, (error) => {
         hideSpinner();
@@ -184,16 +184,17 @@ async function getInfo(code, resourceID, resourceAirportCode)
                     content.classList.add('collapsed-content');
                     this.textContent = 'Показать полностью';
                 }
-                resizeWindow()
+                // resizeWindow()
             });
         });
 
         setTimeout(function () {
-            resizeWindow();
+            // resizeWindow();
         }, 700);
 
     }, (error) => {
         hideSpinner();
+        document.querySelector('.lounge-list').style.display = 'block';
         invoiceboxMinapp.onError(error.response.data.message);
         //invoiceboxMinapp.disconnect();
     });
@@ -203,7 +204,7 @@ function backToList()
 {
     document.querySelector('.lounge-list').style.display = 'block';
     document.querySelector('.lounge-single').remove();
-    resizeWindow(document.querySelector('.lounge-list').scrollHeight);
+    // resizeWindow();
 }
 
 function showSpinner()
@@ -318,11 +319,11 @@ function orderRequest(data)
         hideSpinner();
         let errorBox = '<span class = "resource-error">' + error.response.data.message + '</span>';
         document.querySelector('.lounge-submit_buttons').insertAdjacentHTML('beforebegin', errorBox);
-        resizeWindow();
+        // resizeWindow();
     });
 }
 
-function resizeWindow(height = false)
+function resizeWindow(height = null)
 {
     setTimeout(function () {
         if (!height) {
