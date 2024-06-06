@@ -283,6 +283,30 @@ body {
     position: relative;
 }
 
+.lounge-single__photo .owl-theme {
+    margin-bottom: 16px;
+}
+
+.lounge-single__photo .owl-theme .owl-dots {
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    width: 100%;
+}
+
+.lounge-single__photo .owl-theme .owl-dots .owl-dot span {
+    width: 6px;
+    height: 6px;
+    margin: 6px;
+    background: #fff;
+    opacity: 0.5;
+}
+
+.lounge-single__photo .owl-theme .owl-dots .owl-dot.active span {
+    background: #fff;
+    opacity: 1;
+}
+
 .lounge-single__photo .owl-item {
     position: relative;
     height: 0;
