@@ -6,6 +6,12 @@
   box-sizing: border-box;
 }
 
+* {
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
 :focus,
 :active {
   outline: none;
@@ -139,6 +145,7 @@ body {
   display: block;
   line-height: inherit;
   font-weight: 500;
+  font-size: 14px;
   padding: 8px 16px;
   -webkit-border-radius: 50px;
   -moz-border-radius: 50px;
@@ -279,7 +286,7 @@ body {
 .lounge-single__photo .owl-item {
     position: relative;
     height: 0;
-    padding-top: 5.5%;
+    padding-top: 5.15%;
     border-radius: 10px;
     overflow: hidden;
 }
