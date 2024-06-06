@@ -356,7 +356,7 @@ body {
 
 .collapsed-content {
     overflow: hidden;
-    max-height: 117px;
+    max-height: 116px;
     transition: max-height 0.5s ease-out;
 }
 
@@ -378,6 +378,7 @@ body {
 .lounge-info__description ul,
 .lounge-info__description ol {
     margin-bottom: 16px;
+    margin-top: 0;
 }
 
 .lounge-single__list {
@@ -387,6 +388,7 @@ body {
 .show-more {
     text-decoration: underline;
     color: #353F47;
+    margin-top: 5px;
 }
 
 @media (min-width: 576px) {
