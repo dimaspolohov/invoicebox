@@ -25,9 +25,9 @@ list.style.display = 'none';
 title.style.display = 'none';
 formBox.style.display = 'none';
 
-let debug = false;
+let debug = true;
 if (import.meta.env.VITE_DEBUG === 'true') {
-    debug = false;
+    debug = true;
 }
 
 console.log(invoiceboxMinapp);
@@ -137,17 +137,18 @@ async function getInfo(code, resourceID, resourceAirportCode)
                 //nav:true,
                 dots:true,
                 autoplay:true,
-                responsive:{
-                    0:{
-                        items:1
-                    },
-                    600:{
-                        items:1
-                    },
-                    1000:{
-                        items:1
-                    }
-                }
+                items: 1,
+                // responsive:{
+                //     0:{
+                //         items:1
+                //     },
+                //     600:{
+                //         items:1
+                //     },
+                //     1000:{
+                //         items:1
+                //     }
+                // }
             });
 
             let lsp = document.querySelector('.lounge-single__photo');
@@ -169,7 +170,7 @@ async function getInfo(code, resourceID, resourceAirportCode)
             let content = document.getElementById('content');
             let toggleButton = document.getElementById('toggleButton');
 
-            if (content.scrollHeight <= 117) {
+            if (content.scrollHeight <= 80) {
                 toggleButton.style.display = 'none';
             }
 

@@ -3,7 +3,7 @@
         @include('components.details')
     </p>
     <div class="lounge-single__info">
-        <div class="lounge-single__photo">
+        <div class="lounge-single__photo {{empty($resource->features) ? 'full' : ''}}">
             <div class="owl-carousel owl-theme">
                 @foreach($resource->getMedia() as $media)
                     <img src="{{$media->path}}">

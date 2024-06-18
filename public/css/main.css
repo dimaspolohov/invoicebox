@@ -284,6 +284,11 @@ body {
     position: relative;
 }
 
+.lounge-single__photo.full {
+    width: 100%;
+    margin-right: 0;
+}
+
 .lounge-single__photo .owl-theme {
     margin-bottom: 16px;
 }
@@ -406,11 +411,20 @@ body {
   margin-bottom: 0;
 }
 
+.lounge-info__description h1,
+.lounge-info__description h2,
+.lounge-info__description h3,
+.lounge-info__description h4,
 .lounge-info__description p,
 .lounge-info__description ul,
 .lounge-info__description ol {
     margin-bottom: 16px;
     margin-top: 0;
+}
+
+.lounge-info__description ul,
+.lounge-info__description ol {
+    padding-left: 26px;
 }
 
 .lounge-single__list {
