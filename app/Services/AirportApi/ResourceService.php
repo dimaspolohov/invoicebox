@@ -92,6 +92,7 @@ class ResourceService extends ApiService
         );
 
         if ($this->loadMedia) {
+            $this->mediaService->addParam('byKind', 'Image');
             $media = $this->mediaService->getAll($resource->code);
             if ($media) {
                 $resource->addMedia($media);
