@@ -393,7 +393,7 @@ body {
 
 .collapsed-content {
     overflow: hidden;
-    max-height: 116px;
+    max-height: 80px;
     transition: max-height 0.5s ease-out;
 }
 
@@ -415,6 +415,43 @@ body {
 .lounge-info__description h2,
 .lounge-info__description h3,
 .lounge-info__description h4,
+.lounge-info__description h5,
+.lounge-info__description h6 {
+    color: #353F47;
+    font-weight: 500;
+}
+
+.lounge-info__description h1 {
+    font-size: 30px;
+    line-height: 48px;
+}
+
+.lounge-info__description h2 {
+    font-size: 20px;
+    line-height: 24px;
+}
+
+.lounge-info__description h3 {
+    font-size: 18px;
+    line-height: 22px;
+}
+
+.lounge-info__description h4 {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.lounge-info__description h5 {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.lounge-info__description h1,
+.lounge-info__description h2,
+.lounge-info__description h3,
+.lounge-info__description h4,
+.lounge-info__description h5,
+.lounge-info__description h6,
 .lounge-info__description p,
 .lounge-info__description ul,
 .lounge-info__description ol {
