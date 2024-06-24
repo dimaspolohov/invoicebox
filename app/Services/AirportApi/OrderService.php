@@ -71,7 +71,7 @@ class OrderService extends ApiService
                         $this->baseUrl . $this->prepareQueryString($this->getQueryParameters()),
                         $this->orderRequest->toArray()
                     );
-
+        //dd($this->orderRequest->toArray(), $response->json());
         if ($response->status() >= 400) {
             throw $this->errorsHandler($response, 'Error order creation');
         }
@@ -124,9 +124,9 @@ class OrderService extends ApiService
             type: config('app.airports_api.order_type'),
             flight: new Flight( // If resource in departure - send arrival airport and contrary.
                 number: $request->flightNumber,
-                type: $request->resourceAirport == $request->departureAirport ? 'Arrival' : 'Departure',
+                type: $request->resourceAirport == $request->departureAirport ? 'Departure' : 'Arrival',
                 date: $request->resourceAirport == $request->departureAirport ?
-                    $request->arrivalTime : $request->departureTime,
+                    $request->departureTime : $request->arrivalTime,
                 cityCode: $request->resourceAirport == $request->departureAirport ?
                     $request->arrivalAirport : $request->departureAirport,
             ),

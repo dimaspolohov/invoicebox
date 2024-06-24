@@ -25,9 +25,9 @@ list.style.display = 'none';
 title.style.display = 'none';
 formBox.style.display = 'none';
 
-let debug = true;
+let debug = false;
 if (import.meta.env.VITE_DEBUG === 'true') {
-    debug = true;
+    debug = false;
 }
 
 console.log(invoiceboxMinapp);
@@ -62,44 +62,57 @@ if (debug) {
             arrivalAirport: 'SVX',
         }
     }
-    process_connection(initial_data, [metaData.arrivalAirport, metaData.departureAirport])
+    process_connection(initial_data, metaData)
 }
 
 invoiceboxMinapp.getInitialData().then((initialData) => {
+    let data = {
+        departureAirport: '',
+        arrivalAirport: '',
+    };
     invoiceboxMinapp.getMetaDataValues(["arrivalAirport", "departureAirport"]).then((airportData) => {
-        var searchArray = [];
-        airportData.forEach((element) => {
-            searchArray.push(element.iataCode)
+        airportData.forEach((element, index) => {
+            if (element['@type'] === 'Airport' && index === 0) {
+                data.arrivalAirport = element.iataCode;
+            }
+
+            if (element['@type'] === 'Airport' && index === 1) {
+                data.departureAirport = element.iataCode;
+            }
         });
-        process_connection(initialData, searchArray);
+        invoiceboxMinapp.getMetaDataValues(["flightDirection"]).then((flightDirection) => {
+            process_connection(initialData, data, flightDirection[0]);
+        });
     });
 });
 
 
-function process_connection(initial_data, searchArray = [])
+function process_connection(initial_data, data = {}, flightDirection = 'Domestic')
 {
     console.log(initial_data);
-    console.log(searchArray);
+    console.log(data);
     if (initial_data.minappType === 'suborder') {
-        search(searchArray);
+        search(data, flightDirection);
     } else if (initial_data.minappType === 'order') {
         formBox.style.display = 'block';
         let form = document.getElementById('lounge-search-form');
         form.addEventListener("submit", function (e) {
             e.preventDefault();
             let searchString = document.getElementById('search-field').value;
-            search([searchString]);
+            search(data, flightDirection);
         });
     }
 }
 
-function search(searchArray)
+function search(data, flightDirection)
 {
     showSpinner();
     axios.get('/api/resource', {
         params: {
-            pattern: searchArray,
-            take: 20,
+            departureAirport: data.departureAirport,
+            arrivalAirport: data.arrivalAirport,
+            flightDirection: flightDirection,
+            take: 30,
             skip: 0,
         }
     }).then(response => {
@@ -138,17 +151,6 @@ async function getInfo(code, resourceID, resourceAirportCode)
                 dots:true,
                 autoplay:true,
                 items: 1,
-                // responsive:{
-                //     0:{
-                //         items:1
-                //     },
-                //     600:{
-                //         items:1
-                //     },
-                //     1000:{
-                //         items:1
-                //     }
-                // }
             });
 
             let lsp = document.querySelector('.lounge-single__photo');
@@ -348,7 +350,5 @@ function resizeWindow(height = null)
         } else {
             invoiceboxMinapp.onHeightChange(height);
         }
-
-
     }, 20);
 }

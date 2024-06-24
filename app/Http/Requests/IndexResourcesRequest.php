@@ -15,8 +15,10 @@ class IndexResourcesRequest extends FormRequest
     {
         return [
             'take' => 'nullable|integer',
+            'flightDirection' => 'nullable|string',
+            'departureAirport' => 'nullable|string',
+            'arrivalAirport' => 'nullable|string',
             'skip' => 'nullable|integer',
-            'pattern' => 'nullable|array',
         ];
     }
 }

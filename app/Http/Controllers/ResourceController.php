@@ -30,15 +30,27 @@ class ResourceController extends Controller
             $this->resourceService->take($request->take);
         }
 
+        if (isset($request->flightDirection)) {
+            $this->resourceService->addParam('byFlightDirection', $request->flightDirection);
+        }
+
         $resources = [];
 
-        if (isset($request->pattern) && is_array($request->pattern)) {
-            foreach ($request->pattern as $pattern) {
-                $this->resourceService->addParam('byCode', $pattern);
-                $resourcesNew = $this->resourceService->getAll();
-                if (!is_null($resourcesNew)) {
-                    $resources = array_merge($resources, $resourcesNew);
-                }
+        if (!empty($request->departureAirport)) {
+            $this->resourceService->addParam('byCode', $request->departureAirport);
+            $this->resourceService->addParam('byType', ['Departure', 'Any']);
+            $resourcesDeparture = $this->resourceService->getAll();
+            if (!is_null($resourcesDeparture)) {
+                $resources = array_merge($resources, $resourcesDeparture);
+            }
+        }
+
+        if (!empty($request->arrivalAirport)) {
+            $this->resourceService->addParam('byCode', $request->arrivalAirport);
+            $this->resourceService->addParam('byType', 'Arrival', 'Any');
+            $resourcesArrival = $this->resourceService->getAll();
+            if (!is_null($resourcesArrival)) {
+                $resources = array_merge($resources, $resourcesArrival);
             }
         }
 
