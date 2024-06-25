@@ -22,6 +22,9 @@ class ResourceController extends Controller
 
     public function index(IndexResourcesRequest $request): Factory|View
     {
+        $this->resourceService->addParam('as', 'Detailed');
+        $this->resourceService->addParam('ByKind', 'BusinessLounge');
+
         if (isset($request->skip)) {
             $this->resourceService->skip($request->skip);
         }
@@ -39,6 +42,7 @@ class ResourceController extends Controller
         if (!empty($request->departureAirport)) {
             $this->resourceService->addParam('byCode', $request->departureAirport);
             $this->resourceService->addParam('byType', ['Departure', 'Any']);
+            //$this->resourceService->addParam('byFlightDate', '2024-08-12T17:00:00+03:00');
             $resourcesDeparture = $this->resourceService->getAll();
             if (!is_null($resourcesDeparture)) {
                 $resources = array_merge($resources, $resourcesDeparture);
@@ -48,6 +52,7 @@ class ResourceController extends Controller
         if (!empty($request->arrivalAirport)) {
             $this->resourceService->addParam('byCode', $request->arrivalAirport);
             $this->resourceService->addParam('byType', 'Arrival', 'Any');
+            //$this->resourceService->addParam('byFlightDate', '2024-08-12T18:00:00+03:00');
             $resourcesArrival = $this->resourceService->getAll();
             if (!is_null($resourcesArrival)) {
                 $resources = array_merge($resources, $resourcesArrival);

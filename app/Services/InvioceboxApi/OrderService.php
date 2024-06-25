@@ -66,7 +66,7 @@ class OrderService
         try {
             $basketItem = new CartItem();
             $basketItem->setSKU($order->airportOrder->resource->id);
-            $basketItem->setName($order->airportOrder->resource->name);
+            $basketItem->setName('Услуга бронирование бизнес-зала ' . $order->airportOrder->resource->name);
             $basketItem->setQuantity(1);
             $basketItem->setItemAmount($order->airportOrder->total);
             $basketItem->setTotalAmount($order->airportOrder->total);
