@@ -51,7 +51,7 @@ class OrderController extends Controller
                         email: $request->contactEmail,
                         type: 'private' // legal - юр. лицо / private - частное лицо
                     ),
-                    vatAmount: 0,
+                    vatAmount: 20,
                     vatCode: config('app.invoicebox.vat_code'),
                     measure: config('app.invoicebox.measure'),
                     measureCode: config('app.invoicebox.measure_code'),
