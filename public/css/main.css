@@ -275,7 +275,6 @@ body {
         align-items: flex-start;
         padding-bottom: 20px;
         margin-bottom: 20px;
-        border-bottom: 1px solid rgba(53, 63, 71, 0.1);
     }
 }
 
@@ -344,6 +343,12 @@ body {
     }
 }
 
+@media (max-width: 576px) {
+    .lounge-single__photo .owl-item {
+        min-height: 200px !important;
+    }
+}
+
 .lounge-info__header{
   margin-bottom: 20px;
 }
@@ -388,7 +393,7 @@ body {
 }
 
 .lounge-info__description{
-  margin-top: 5px;
+  margin-top: 10px;
 }
 
 .collapsed-content {
@@ -455,7 +460,7 @@ body {
 .lounge-info__description p,
 .lounge-info__description ul,
 .lounge-info__description ol {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     margin-top: 0;
 }
 
@@ -593,6 +598,8 @@ body {
 
 .lounge-price__item {
     margin-top: 22px;
+    border-top: 1px solid rgba(53, 63, 71, 0.1);
+    padding-top: 20px;
 }
 
 /*# sourceMappingURL=index.css.map */
