@@ -27,7 +27,7 @@ formBox.style.display = 'none';
 
 let debug = false;
 if (import.meta.env.VITE_DEBUG === 'true') {
-    debug = false;
+    debug = true;
 }
 
 console.log(invoiceboxMinapp);
