@@ -125,7 +125,8 @@ function search(data, flightDirection)
     }, (error) => {
         hideSpinner();
         invoiceboxMinapp.onError(error.response.data.message);
-        //invoiceboxMinapp.disconnect();
+        invoiceboxMinapp.onUnavailable();
+        invoiceboxMinapp.disconnect();
     });
 }
 
@@ -202,6 +203,8 @@ async function getInfo(code, resourceID, resourceAirportCode)
         hideSpinner();
         document.querySelector('.lounge-list').style.display = 'block';
         invoiceboxMinapp.onError(error.response.data.message);
+        invoiceboxMinapp.onUnavailable();
+        invoiceboxMinapp.disconnect();
     }).finally(() => {
         if (document.querySelector('.lounge-single')) {
             resizeWindow(document.querySelector('.lounge-single').clientHeight + 16);
